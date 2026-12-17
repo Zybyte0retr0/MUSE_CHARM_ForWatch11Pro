@@ -1,0 +1,44 @@
+CEZBYTE CHARM · Watch 11 Pro · iPhone 16e
+Consulta de identificação do Ultron pelo nRF Connect for Mobile
+
+1. Primeiro, só inspecione
+Use no seu próprio relógio. Suspenda a conexão do MActivePro se ela estiver ocupando o relógio. Não apague o vínculo. No nRF Connect, identifique seu Ultron. Se houver mais de um ou o dispositivo for incerto, pare. Conecte e abra os serviços.
+
+Se houver Device Information (180A), leia apenas os itens com Read
+2A26 — revisão de firmware
+2A27 — revisão de hardware
+2A24 — modelo
+2A29 — fabricante
+
+Confira se existe um único serviço AE00 contendo as duas características
+AE01 — Write Without Response
+AE02 — Notify
+
+O nome e os UUIDs são indícios. A notificação que já apareceu na tela não confirma RCSP. Caso o perfil não corresponda, haja pedido de autenticação ou dúvidas sobre o protocolo, pare nesta etapa e compartilhe apenas a lista de UUIDs e propriedades. Oculte endereços e série. Não teste outras características.
+
+2. Consulta opcional em equipamento identificado como compatível com RCSP
+Esta etapa transmite um comando via escrita GATT e habilita notificações da conexão. No SDK de referência, a consulta também indica a plataforma iOS na sessão. Não há pedido de gravação de Flash, troca de firmware, reinicialização ou OTA. O comportamento do firmware NJ-LFH-2.0.5 não foi validado.
+
+Ative Notify em AE02. Aguarde a confirmação. Em AE01 selecione Write Without Response e o formato hexadecimal (Byte Array ou HEX, nunca texto UTF-8). Confira 14 bytes e envie UMA vez.
+
+FEDCBAC003000625000021A101EF
+
+Peça só os atributos 0, 5, 7, 8 e 13. A máscara 000021A1 já está no pacote. Sequência 25 hexadecimal. Plataforma 01 para iOS. Não troque por FFFFFFFF.
+
+3. Resposta
+Copie apenas os bytes das notificações recebidas em AE02, na ordem. A resposta esperada começa com FE DC BA 00 03. Não copie o pacote enviado, horários, identificadores ou o log inteiro. Aguarde até 10 segundos. Em caso de silêncio, erro ou pedido de autenticação, pare. Desative Notify e desconecte. Não tente contornar autenticação.
+
+Abra Leitor.html em um navegador com JavaScript. A prévia do app Arquivos do iPhone pode não executar scripts. Nesse caso abra em um computador ou envie as notificações AE02 aqui após revisar os dados privados. O leitor aceita uma linha por fragmento e não faz conexões. Compartilhe preferencialmente só o resultado decodificado.
+
+4. Alcance da conclusão
+O atributo 5 é uma versão numérica de configuração. Não necessariamente equivale a NJ-LFH-2.0.5. O atributo 8 indica a estratégia OTA na referência. Banco duplo não informa tamanho, endereços ou disponibilidade de recuperação. O atributo 13 mede pacotes RCSP, não Flash. Nenhum resultado autoriza gravar. Um backup restaurável ainda precisa de verificação independente.
+
+Base para comparação
+https://github.com/zhengzhengchuang/umeox_JL701n_128_lvgl_watch/tree/d36f956a9e61afaf7cbb707a7f1c0f8af74de408/code/sdk
+apps/watch/smartbox/feature.c (atributos e tamanhos)
+apps/watch/smartbox/cmd_data_deal/cmd_recieve.c (get_target_feature)
+apps/watch/include/smartbox/config.h (plataforma)
+apps/watch/smartbox/bt_manage/bt_trans_data/le_smartbox_module.h (GATT)
+include_lib/btstack/third_party/rcsp/JL_rcsp_protocol.h (opcode)
+Enquadramento comparado com ElectronicCats, outro aparelho
+https://github.com/ElectronicCats/jieli-ble-badge-research/tree/main/tools/qix-ble/qix_ble

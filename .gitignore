@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env*
+*.bin
+*.ufw
+*.elf
+*.map
+*.pcap*
+*.log
+*.zip
+!/Ultron-RCSP.zip

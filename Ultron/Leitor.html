@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Ultron · Leitor RCSP</title>
+<style>
+*{box-sizing:border-box}body{background:#10161e;color:#eff3f8;margin:0;font:16px/1.5 system-ui}main{max-width:720px;margin:auto;padding:36px 18px}header{color:#ffb555;letter-spacing:2px;font-size:13px;font-weight:700}h1{font-size:clamp(26px,6vw,38px);line-height:1.14;margin:16px 0}p,small{color:#b8c5d5}label{font-weight:600}textarea,pre{display:block;width:100%;border:1px solid #405066;background:#182331;border-radius:12px;padding:14px;color:#fafcff;font:15px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 14px}button{background:#ffb555;color:#121921;border:0;font:600 16px system-ui;padding:12px 17px;border-radius:9px;cursor:pointer}button+button{background:#28374a;color:#fff;margin-left:7px}pre{color:#93e1c2;margin-top:22px}pre.erro{color:#ffba9f}small{display:block;margin-top:18px}b{color:#fff}
+</style>
+<main><header>CEZBYTE / CHARM</header><h1>Leitor de resposta do Ultron</h1>
+<p>Cole um quadro de resposta à consulta do guia. Se houver vários fragmentos, use uma linha para cada um, em ordem e sem horários.</p>
+<label for="dados">AE02 · bytes em hexadecimal</label>
+<textarea id="dados" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16384" placeholder="FE DC BA 00 03 …"></textarea>
+<button id="ler">Interpretar</button><button id="limpar">Limpar</button>
+<pre id="saida" aria-live="polite">Aguardando resposta da sequência 25 (hex).</pre>
+<p><b>Flash física</b> · A capacidade não está disponível nesta consulta. A indicação de banco duplo refere-se ao modo de atualização.</p>
+<small>Processamento local, sem Bluetooth ou envio de dados. Interpretação baseada na demo Umeox JL701N. As versões são exibidas como bytes brutos.</small></main>
+<script>
+const fail = msg => {throw Error(msg)};
+function interpretar(texto){
+ const h=texto.trim().replace(/\b0x/gi,'').replace(/[\s,:-]/g,'');
+ if(!h || /[^a-f0-9]/i.test(h) || h.length%2)fail('Cole somente pares de dígitos hexadecimais.');
+ const b=h.match(/../g).map(x=>parseInt(x,16));
+ if(b.length<7)fail('Cabeçalho incompleto. Verifique os fragmentos.');
+ if(b.slice(0,5).join()!=='254,220,186,0,3')fail('Esperada resposta FE DC BA 00 03. Confira se copiou AE02.');
+ const end=7+b[5]*256+b[6];
+ if(end<9)fail('Comprimento inválido.');
+ if(b.length<=end)fail('Resposta incompleta. Faltam '+(end+1-b.length)+' byte(s).');
+ if(b.length!==end+1||b[end]!==239)fail('Fim inválido ou dados extras. Cole apenas um quadro.');
+ if(b[8]!==37)fail('Sequência diferente de 25 hex. Confira a captura.');
+ if(b[7]!==0)fail('Dispositivo retornou status '+b[7]+'. Pare a consulta.');
+ const out=[],seen=new Set();
+ for(let i=9;i<end;){
+  const len=b[i++],stop=i+len;
+  if(len<1||stop>end)fail('Atributo truncado ou inválido.');
+  const t=b[i++],v=b.slice(i,stop);i=stop;
+  if(![0,5,7,8,13].includes(t))continue;
+  if(seen.has(t))fail('Atributo duplicado. Confira o quadro.');
+  seen.add(t);
+  if(v.length!==({0:1,5:2,7:2,8:3,13:4})[t])fail('Tamanho diferente do SDK para o atributo '+t+'.');
+  const hex=v.map(x=>x.toString(16).padStart(2,'0')).join(' ').toUpperCase();
+  if(t===0)out.push('Protocolo RCSP (hex)   '+hex);
+  if(t===5)out.push('Versão do aparelho     '+hex+' (hex)');
+  if(t===7)out.push('UBOOT (hex)            '+hex);
+  if(t===8)out.push('Banco duplo OTA        '+(['Não','Sim'][v[0]]??'Indeterminado')+' ('+hex+')');
+  if(t===13)out.push('Limites RCSP em bytes  TX '+(v[0]*256+v[1])+' · RX '+(v[2]*256+v[3]));
+ }
+ if(!out.length)fail('Nenhum atributo solicitado foi reconhecido.');
+ return 'Resposta RCSP · '+seen.size+' de 5 atributos\n\n'+out.join('\n');
+}
+const entrada=document.querySelector('#dados'),saida=document.querySelector('#saida');
+function mostrar(s,erro=false){saida.textContent=s;saida.className=erro?'erro':''}
+document.querySelector('#ler').onclick=()=>{try{mostrar(interpretar(entrada.value))}catch(e){mostrar(e.message,true)}};
+entrada.oninput=()=>mostrar('Pronto para interpretar.');
+document.querySelector('#limpar').onclick=()=>{entrada.value='';mostrar('Aguardando resposta.');entrada.focus()};
+</script></html>

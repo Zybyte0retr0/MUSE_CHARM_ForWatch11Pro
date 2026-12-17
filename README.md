@@ -1,6 +1,8 @@
 # CEZBYTE CHARM · Watch 11 Pro
 
-Ferramentas de diagnóstico do Ultron (MActivePro) e preparação de uma demonstração JL701N para o projeto CezWare e Muse.
+O **CEZBYTE CHARM** é um projeto para integrar o Muse ao Watch 11 Pro com o firmware CezWare. O iPhone 16e fará a ponte com a internet. O plano inclui conectar o WhatsApp por QR Code e enviar mensagens em português por áudio ou voz transcrita.
+
+Nesta etapa, o repositório reúne ferramentas de diagnóstico Bluetooth do Ultron (MActivePro), um leitor de respostas RCSP e scripts para compilar uma demonstração de relógio com o SDK JL701N.
 
 ## Diagnóstico Bluetooth
 

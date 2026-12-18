@@ -41,8 +41,9 @@ def inventory(path):
                     raise ValueError('Limite de 2 GiB de descompressão')
                 yield block
 
-    def examine(z, index):
-        result = {'indice':index,'indicadores':[], 'firmwares':[], 'manifest':False}
+    def examine(z, index, digest):
+        # O ZIP interno é percorrido sem extrair arquivos para o disco.
+        result = {'indice':index,'sha256':digest,'indicadores':[], 'firmwares':[], 'manifest':False}
         for i,entry in enumerate(z.infolist()):
             name = entry.filename.lower()
             if name.endswith(('.ufw','.buf','.bin')):
@@ -67,7 +68,7 @@ def inventory(path):
 
     with zipfile.ZipFile(path) as z:
         if 'AndroidManifest.xml' in z.namelist():
-            examine(z,0)
+            examine(z,0,sha)
         else:
             for i,entry in enumerate(z.infolist()):
                 if not entry.filename.lower().endswith('.apk'):
@@ -79,7 +80,7 @@ def inventory(path):
                     for chunk in read_chunks(z,entry):
                         buffer.write(chunk)
                     with zipfile.ZipFile(buffer) as apk:
-                        examine(apk,i)
+                        examine(apk,i,hashlib.sha256(buffer.getbuffer()).hexdigest())
     if not summary['apks']:
         raise ValueError('Nenhum APK analisável')
     return summary

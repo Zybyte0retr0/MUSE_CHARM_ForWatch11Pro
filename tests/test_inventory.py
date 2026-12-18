@@ -36,3 +36,17 @@ class Inventory(unittest.TestCase):
             path.write_bytes(pack({}))
             with self.assertRaises(ValueError):
                 inventory(path)
+
+class TextInventory(unittest.TestCase):
+    def test_report(self):
+        from tools.inventory_report import report
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'sample.txt'
+            digest='0'*64
+            head=f'== test.xapk  (128 bytes, sha256={digest})\n   base.apk  80 bytes\n'
+            child=f'  == base.apk  (80 bytes, sha256={digest})\n     lib/arm/libjl_opus.so  10 bytes'
+            path.write_text(head+child)
+            self.assertEqual(report(path)['jl_libraries'],['libjl_opus.so'])
+            path.write_text(head+child.replace('80 bytes','90 bytes'))
+            with self.assertRaises(ValueError):
+                report(path)

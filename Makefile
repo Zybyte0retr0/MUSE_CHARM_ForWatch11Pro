@@ -8,6 +8,8 @@ BIN = $(JL_BUILD)/toolchain/pi32v2/bin
 .PHONY: test host sanitize static pi32 rcsp
 
 test: host
+	$(CC) $(WARN) -O2 muse/presentation.c muse/test_presentation.c -o build/player
+	build/player
 	python3 -m unittest discover -s tests
 host: build/session
 	build/session > build/simulacao.txt
@@ -19,14 +21,20 @@ sanitize:
 	mkdir -p build
 	$(CC) $(WARN) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all $(INC) $(SOURCES) simulator/session.c -o build/sanitize
 	build/sanitize
+	$(CC) $(WARN) -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all muse/presentation.c muse/test_presentation.c -o build/player-san
+	build/player-san
 static:
-	set -e; for f in $(SOURCES); do $(CC) $(WARN) -fanalyzer $(INC) -c "$$f" -o /dev/null; done
+	set -e; for f in $(SOURCES) muse/presentation.c; do $(CC) $(WARN) -fanalyzer $(INC) -c "$$f" -o /dev/null; done
 pi32:
 	mkdir -p build/pi32
-	set -e; for f in $(SOURCES); do \
+	set -e; for f in $(SOURCES) muse/presentation.c; do \
 	  $(BIN)/clang -target pi32v2 -mcpu=r3 -Oz -std=c11 -Wall -Wextra -Werror $(INC) -I$(BIN)/../include -c "$$f" -o "build/pi32/$$(basename "$$f").o"; \
 	done
-	$(BIN)/ld -r $(patsubst njy_proto/src/%,build/pi32/%.o,$(SOURCES)) -o build/modulos.o
+	$(BIN)/ld -r build/pi32/presentation.c.o $(patsubst njy_proto/src/%,build/pi32/%.o,$(SOURCES)) -o build/modulos.o
 	$(BIN)/objdump -h build/modulos.o
 rcsp:
 	cd Ultron && python3 test_leitor.py
+
+.PHONY: browser
+browser: rcsp
+	python3 tests/simulator_browser.py

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CHARM · Bancada local</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111318;color:#f5f5f5;font:16px system-ui}
+main{max-width:860px;margin:6vh auto;display:flex;justify-content:center;align-items:center;gap:48px;padding:20px}
+aside{max-width:295px}h1{font-size:29px;letter-spacing:-1px}p{color:#bec4d1;line-height:1.45}small{color:#ffb844;font-weight:bold;letter-spacing:1px}
+button,label{color:white;background:#282d38;cursor:pointer;border:0;border-radius:15px;padding:14px;font:inherit;display:block;text-align:center;width:100%;margin:7px 0}
+button:hover,label:hover{background:#363e4c}button:focus-visible{outline:3px solid #ffd289}
+#watch{width:min(410px,91vw);flex-shrink:0;aspect-ratio:410/480;padding:10px;border-radius:21%;background:linear-gradient(140deg,#8a8d95,#363940 60%,#666b71);box-shadow:0 25px 54px #0008}
+#screen{height:100%;width:100%;padding:9%;border-radius:19%;background:#000;display:flex;align-items:center;overflow:auto}
+#screen>div{width:100%;text-align:center;margin:auto}#screen h2{font-size:24px;margin:10px auto 18px}
+#screen p{font-size:15px}#screen button{background:#1c1c1e}#screen .action{color:#141414;font-weight:bold;background:#ffb844}
+#screen .chat{background:#30cf88;color:#001912;font-weight:bold}#screen #hold{min-height:155px;font-size:30px;background:none;touch-action:none;user-select:none}
+#screen.boot{background:white;padding:5%}#screen.boot img{width:100%;display:block}
+#screen label{display:flex;justify-content:space-between;padding:10px;font-size:15px;background:#1c1c1e}
+input[type=range]{width:55%;accent-color:#ffb844}#log{font-size:14px;color:#ffbd60}
+@media(max-width:740px){main{flex-direction:column;margin:0;gap:15px;padding:16px}aside{max-width:410px}h1{margin:6px 0}p{font-size:14px}}
+</style>
+<main>
+<section id="watch"><div id="screen" aria-live="polite"></div></section>
+<aside><small>CEZBYTE / SIMULADOR</small><h1>CHARM</h1>
+<p>Interações simuladas. Sem conta, microfone ou Bluetooth. Os botões representam a coroa.</p>
+<button id="right">Girar ↻ · WhatsApp</button>
+<button id="left">Girar ↺ · Ajustes</button>
+<button id="back">Pressionar · Muse</button>
+<button id="radio">Desconectar</button>
+<label>Carregar assinatura local<input id="file" hidden type="file" accept="image/png"></label>
+<p id="log"></p></aside></main>
+<script>
+const $=id=>document.getElementById(id),screenEl=$('screen');
+const build='host-0.1', settings={volume:40,brilho:60,dnd:false};
+let logo='',view='',timer,online=true,linked=false,sends=0,uncertain=false,holding=false;
+const button=(id,text,cls='')=>'<button id="'+id+'" class="'+cls+'">'+text+'</button>';
+function render(page){
+  if(view==='sending' && !['accepted','delivered'].includes(page))uncertain=true;
+  clearTimeout(timer);
+  view=page;
+  holding=false;
+  const pages={
+    home:'<button id="hold">Muse</button><p id="voice">Segure para falar</p>',
+    offline:'<h2>Sem conexão</h2><p>Não há reenvio automático.</p>',
+    qr:'<h2>WhatsApp</h2><p>QR simulado · sem dados de acesso</p>'+button('link','Simular vínculo','chat'),
+    list:'<h2>Conversas</h2>'+button('open','Contato de teste'),
+    chat:'<h2>Contato de teste</h2><p>TESTE123</p>'+button('text','TRANSCREVER','chat')+button('audio','GRAVAR'),
+    text:'<h2>Transcrevendo</h2>'+button('reviewText','Finalizar')+button('cancel','Cancelar'),
+    audio:'<h2>Gravando</h2>'+button('reviewAudio','Finalizar')+button('cancel','Cancelar'),
+    reviewText:'<h2>Revisar texto</h2><p>Olá, tudo bem?</p>',
+    reviewAudio:'<h2>Revisar áudio</h2><p>Nota de voz simulada</p>',
+    sending:'<h2>Aguardando resposta</h2>'+button('accepted','Simular aceite')+button('failure','Simular falha'),
+    accepted:'<h2>Aceito</h2><p>Entrega não confirmada</p>'+button('delivered','Simular recibo'),
+    delivered:'<h2>Entregue</h2><p>Recibo simulado</p>'+button('again','Voltar'),
+    failure:'<h2>Falha de envio</h2>'+button('again','Voltar'),
+    settings:'<h2>Ajustes</h2><p>Bateria 75% · Bluetooth '+(online?'ligado':'desligado')+'</p>'+
+      ['brilho','volume'].map(k=>'<label>'+k+'<input type="range" id="'+k+'" value="'+settings[k]+'"></label>').join('')+
+      '<label>Não perturbe<input type="checkbox" id="dnd" '+(settings.dnd?'checked':'')+'></label>'+
+      button('about','Sobre')+button('restart','Reiniciar'),
+    about:'<h2>CEZBYTE CHARM</h2><p>Firmware · CezWare</p><p>Empresa · CEZBYTE</p><p>Version · '+build+'</p>'+button('prefs','Ajustes')
+  };
+  screenEl.className=page==='boot'?'boot':'';
+  $('log').textContent='Envios simulados: '+sends+(uncertain?' · Último resultado desconhecido':'');
+  if(page==='boot'){
+    const img=new Image();img.alt='Cezbyte';img.src=logo;screenEl.replaceChildren(img);
+    timer=setTimeout(()=>render('home'),1400);return;
+  }
+  screenEl.innerHTML='<div>'+pages[page]+(page.startsWith('review')?button('send','ENVIAR','chat')+button('cancel','Cancelar'):'')+'</div>';
+  if(page==='home'){
+    const press=()=>{if(online){clearTimeout(timer);holding=true;$('voice').textContent='Ouvindo…'}};
+    const release=()=>{if(!holding)return;holding=false;$('voice').textContent='Pensando…';
+      timer=setTimeout(()=>{$('voice').textContent='Respondendo…';timer=setTimeout(()=>render('home'),900)},500)};
+    const btn=$('hold');
+    btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);press()};
+    btn.onpointerup=release;
+    btn.onpointercancel=()=>render('home');
+    btn.onkeydown=e=>{if(e.key===' '&&!e.repeat)press()};
+    btn.onkeyup=e=>{if(e.key===' ')release()};
+    if(!online)$('voice').textContent='Sem conexão';
+  }
+}
+function boot(){render(logo?'boot':'home')}
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f||f.type!=='image/png')return;
+  if(logo)URL.revokeObjectURL(logo);
+  logo=URL.createObjectURL(f);boot();
+};
+screenEl.oninput=e=>{const k=e.target.id;if(Object.hasOwn(settings,k))settings[k]=k==='dnd'?e.target.checked:e.target.value};
+screenEl.onclick=e=>{
+  const id=e.target.id;
+  if(id==='send'&&online&&['reviewText','reviewAudio'].includes(view)){
+    sends++;uncertain=false;render('sending');return;
+  }
+  if(id==='link')linked=true;
+  if(id==='restart'){boot();return}
+  const next={link:'list',open:'chat',cancel:'chat',again:'chat',prefs:'settings'};
+  if(Object.hasOwn(next,id))render(next[id]);
+  else if(['text','audio','reviewText','reviewAudio','accepted','delivered','failure','about'].includes(id))render(id);
+};
+$('radio').onclick=()=>{online=!online;$('radio').textContent=online?'Desconectar':'Reconectar';render(online?'home':'offline')};
+$('right').onclick=()=>render(!online?'offline':linked?'list':'qr');
+$('left').onclick=()=>render('settings');
+$('back').onclick=()=>render('home');
+boot();
+</script></html>

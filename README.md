@@ -2,7 +2,20 @@
 
 O **CEZBYTE CHARM** é um projeto para integrar o Muse ao Watch 11 Pro com o firmware CezWare. O iPhone 16e fará a ponte com a internet. O plano inclui conectar o WhatsApp por QR Code e enviar mensagens em português por áudio ou voz transcrita.
 
-Nesta etapa, o repositório reúne ferramentas de diagnóstico Bluetooth do Ultron (MActivePro), um leitor de respostas RCSP e scripts para compilar uma demonstração de relógio com o SDK JL701N.
+**Versão experimental para simulação.** O módulo NJY, o adaptador do SDK da Meta e a abertura LVGL foram testados separadamente. A integração com o relógio físico e o WhatsApp real segue pendente.
+
+- [Bancada visual](simulator/index.html) — salve o HTML e abra localmente. Simula coroa, voz, rascunhos, confirmação manual e configurações. Não envia mensagens.
+- [Protocolo NJY](docs/protocolo-njy.md) · [Módulo C](njy_proto/README.md) · [Captura com privacidade](docs/ROTEIRO-CAPTURA-BLE.md)
+- [Análise do MActivePro 2.1.0](docs/ANALISE-MACTIVEPRO.md) · [Muse](docs/MUSE_INTEGRATION.md) · [WhatsApp](docs/WHATSAPP_INTEGRATION.md)
+- [Assinatura de abertura](branding/README.md) — o PNG é privado e deve ser fornecido localmente.
+- [Resultados de testes](docs/TEST_REPORT.md) · [Matriz de hardware](docs/COMPATIBILITY_MATRIX.md) · [Próximas etapas](HANDOFF.md)
+
+Para testar localmente, use GCC, Make e Python 3.11 ou superior. Para o navegador, instale Playwright para Python e Chromium em /usr/bin/chromium.
+
+```sh
+make test sanitize static
+make browser
+```
 
 ## Diagnóstico Bluetooth
 

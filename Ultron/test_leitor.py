@@ -19,3 +19,11 @@ with sync_playwright() as p:
  page.click('#limpar');assert not page.input_value('#dados')
  b.close()
 print('OK: pacote, 13 cenários e limpeza')
+from allowlist import permitido
+assert permitido(req)
+assert not permitido(req[:-1]) and not permitido(req+b'\0')
+for i in range(len(req)):
+    for value in range(256):
+        if req[i]!=value:
+            assert not permitido(req[:i]+bytes([value])+req[i+1:])
+print('OK: lista RCSP, 3570 mutações rejeitadas offline')

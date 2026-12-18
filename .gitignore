@@ -9,3 +9,13 @@ __pycache__/
 *.log
 *.zip
 !/Ultron-RCSP.zip
+/build/
+/private/
+*.apk
+*.apks
+*.xapk
+*.btsnoop
+*.pklg
+*.har
+*.pem
+.env.*

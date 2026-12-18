@@ -1,0 +1,7 @@
+# Auditoria de 18/12/2026
+
+**firmware/ ausente na entrada.** Em work, HEAD a5f9f92 igual a origin/main, após 4f028cb. Árvore limpa, sem submódulos, CI, AGENTS, HANDOFF, licença geral ou dependências de compilação vendorizadas. Havia 11 arquivos, incluindo guia e leitor RCSP, teste Chromium, scripts de preparação e inspeção do SDK e documentação. O repositório é público. Não enviar automaticamente materiais do computador do proprietário.
+
+Foram lidos a auditoria, o relatório de 18/12, o roteiro BLE, o decodificador e os dois planos fornecidos. São evidências documentais. Os relatos de teste em Windows e do hardware não substituem logs ou artefatos locais. O diretório CezbyteCharmMuse, os testes originais Node/C, sprites e fontes não vieram no checkout. Sem captura BLE. O limite de transferência de 32 MiB impediu a leitura direta do APKS e do ZIP 701n. O APK 1.5.6 e o XAPK 2.1.0 do relatório não identificam por hash o APKS do APKCube.
+
+Antes das mudanças, Python 3.12.14 e GCC 14.2.0. Em Ultron, python3 test_leitor.py passou os 13 casos, a estrutura do pedido e a limpeza. O inventário de inspecionar.py coincidiu com mapa-referencia.txt. O build incremental confirmou o ELF. Uma compilação limpa pelo script preparar-jl701n.sh, alterando só o diretório de saída em uma cópia e reaproveitando arquivos com SHA-256 verificado, gerou novamente os [avisos](SDK_STACK_ANALYSIS.md). O SDK Umeox, as ferramentas PI32v2 e o SDK público da Meta foram examinados fora da árvore. A licença Apache do projeto da Meta não licencia automaticamente estes outros componentes.

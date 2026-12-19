@@ -93,3 +93,11 @@ audio:
 	$(CC) $(WARN) $(SAN) $(INC) $(AUDIO) $(SOURCES) tests/test_audio.c -o build/audio
 	build/audio
 ci: audio
+
+LINK = firmware/port/ble_link_mgr.c
+.PHONY: link-test
+link-test:
+	mkdir -p build
+	$(CC) $(WARN) $(SAN) $(ASSETS) $(INC) $(CORE) $(SOURCES) $(LINK) tests/test_link.c -o build/link
+	build/link
+ci: link-test

@@ -29,3 +29,7 @@ No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU
 ## Áudio
 
 `make audio` usa PCM mono 16 kHz, blocos de 10 ms e voz sintética. O teste aceita um caminho .pcm como argumento. A fila é opcional, 26 pacotes de 20 ms, suficiente para a pausa simulada de 500 ms. Testar limiar, ganho e microfone reais. Sem codec Opus, full-duplex físico ou envio. O SBC oficial do Muse segue separado.
+
+## Link
+
+`make link-test` modela estados e MTU, com recuo limitado. Autorização do serviço é explícita após a assinatura. O rascunho do chat é local e não é retransmitido. Ao cair a conexão a tela volta a desconectado e só mostra o Muse disponível após nova autorização. Intervalos simulados aguardam validação no iPhone.

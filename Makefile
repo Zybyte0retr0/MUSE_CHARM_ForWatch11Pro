@@ -110,3 +110,12 @@ storage:
 	$(CC) $(WARN) $(SAN) $(STORE) tests/scenarios/cenario_reboot_energia.c -o build/energy
 	build/energy
 ci: storage
+
+.PHONY: scenarios
+scenarios: storage
+	mkdir -p build
+	set -e; for name in bateria_critica queda_ble notificacao_burst; do \
+	  $(CC) $(WARN) $(SAN) $(ASSETS) $(INC) $(CORE) $(AUDIO) $(LINK) $(SOURCES) tests/scenarios/cenario_$$name.c -o build/$$name; \
+	  build/$$name; \
+	done
+ci: scenarios

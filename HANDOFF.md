@@ -37,3 +37,7 @@ No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU
 ## Persistência e diagnóstico
 
 `make storage` usa dois setores independentes em RAM simulada. Cada registro tem 24 bytes lógicos, 5 de preferências. A HAL futura deve respeitar alinhamento, tamanho, ordem e barreiras reais de escrita. A seção .noinit de 12 bytes precisa ser preservada pelo linker e pela partida. O endpoint local crash_diagnostic só responde em Sobre com toque de 1,5 s. Nenhum áudio, texto ou identidade é persistido.
+
+## Cenários no PC
+
+`make scenarios` inclui bateria, queda BLE, 10 alertas e reboot com corte de energia. O cenário de link usa um emoji dividido entre blocos UTF-16LE, perda da conexão e reconexão sem repetição. A prévia mantém somente a última notificação aceita e a apaga ao fechar.

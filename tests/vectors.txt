@@ -1,0 +1,165 @@
+# evento tempo_ms valor estado_esperado ("-" = não conferir). Usado por JS e C.
+case turno de voz completo
+connect 0 0 idle
+press 1 0 listening
+release 2 0 thinking
+muse 3 3 speaking
+muse 4 4 done
+tick 2000 0 idle
+case toque nao cancela, cancelar e explicito
+connect 0 0 idle
+making 1 0 making
+tap 2 0 making
+press 3 0 making
+cancel 4 0 idle
+case offline nunca finge disponibilidade
+press 1 0 disconnected
+muse 2 2 disconnected
+making 3 0 disconnected
+notify 4 0 disconnected
+tap 5 0 disconnected
+case notificacao nao interrompe
+connect 0 0 idle
+press 1 0 listening
+release 2 0 thinking
+notify 3 0 thinking
+muse 4 0 idle
+tick 5 0 notification
+tap 6 0 idle
+case timeouts
+connect 0 0 idle
+press 0 0 listening
+release 0 0 thinking
+tick 120000 0 idle
+tick 150000 0 sleeping
+tap 150001 0 wake
+tick 151600 0 idle
+case erro e queda de conexao
+connect 0 0 idle
+muse 1 5 error
+retry 2 0 idle
+disconnect 3 0 disconnected
+tick 1100 0 disconnected
+case whatsapp falar: confirma antes de enviar
+connect 0 0 idle
+wa 1 0 wa
+wa_talk 2 0 wa_talk
+tap 3 0 wa_talk
+press 3 0 wa_talk
+release 4 0 wa_transcribing
+wa_send 5 0 wa_transcribing
+muse 5 0 wa_transcribing
+wa_ready 6 0 wa_confirm
+tap 7 0 wa_confirm
+wa_send 8 0 wa_sending
+wa_sent 9 1 done
+case whatsapp gravar e cancelar nunca envia
+connect 0 0 idle
+wa 1 0 wa
+wa_rec 2 0 wa_rec
+notify 2 0 wa_rec
+release 3 0 wa_confirm
+cancel 4 0 idle
+wa_send 5 0 idle
+tick 6 0 notification
+case whatsapp tempo esgotado descarta, falha avisa
+connect 0 0 idle
+wa 1 0 wa
+wa_rec 2 0 wa_rec
+release 3 0 wa_confirm
+tick 60003 0 idle
+wa_send 60004 0 idle
+wa 60005 0 wa
+wa_talk 60006 0 wa_talk
+release 60007 0 wa_transcribing
+tick 120007 0 error
+case whatsapp qr e desconexao
+wa 0 0 disconnected
+wa_qr 0 1 disconnected
+connect 1 0 idle
+wa_qr 1 1 idle
+turn 1 0 wa
+wa_qr 2 1 wa_qr
+wa_qr 3 0 wa
+wa_talk 4 0 wa_talk
+disconnect 5 0 disconnected
+release 6 0 disconnected
+case muse so com o toque: segurar e soltar
+connect 0 0 idle
+down 100 40 idle
+tick 250 0 idle
+tick 400 0 listening
+up 900 0 thinking
+crown 1000 0 idle
+case toque curto acorda, botao apaga e acende
+connect 0 0 idle
+down 10 40 idle
+up 50 0 wake
+crown 60 0 sleeping
+crown 70 0 wake
+case whatsapp com botao e toque
+connect 0 0 idle
+turn 1 0 wa
+turn 2 0 wa
+press 2 0 wa
+muse 2 3 wa
+crown 3 0 idle
+turn 3 0 wa
+down 10 20 wa
+tick 320 0 wa_talk
+up 2000 0 wa_transcribing
+wa_ready 2100 0 wa_confirm
+down 2200 40 wa_confirm
+up 2250 0 wa_confirm
+down 2300 90 wa_confirm
+up 2350 0 wa_sending
+case botao cancela gravacao
+connect 0 0 idle
+turn 1 0 wa
+down 10 80 wa
+tick 320 0 wa_rec
+crown 400 0 idle
+up 500 0 idle
+case giro contrario abre configuracoes, apertar volta
+connect 0 0 idle
+turn 1 -1 settings
+muse 2 3 settings
+turn 3 1 settings
+down 4 92 settings
+tick 500 0 settings
+up 600 0 about
+down 700 50 about
+up 750 0 settings
+crown 800 0 idle
+case reiniciar
+connect 0 0 idle
+turn 1 -1 settings
+down 2 10 settings
+up 3 0 settings
+down 4 75 settings
+up 5 0 reboot
+crown 6 0 reboot
+turn 7 1 reboot
+case nao perturbe descarta notificacoes
+connect 0 0 idle
+turn 1 -1 settings
+down 2 57 settings
+up 3 0 settings
+crown 4 0 idle
+notify 5 0 idle
+press 6 0 listening
+notify 7 0 listening
+release 8 0 thinking
+muse 9 0 idle
+tick 10 0 idle
+turn 11 -1 settings
+down 12 57 settings
+up 13 0 settings
+crown 14 0 idle
+notify 15 0 notification
+case configuracoes sem conexao nao finge conexao
+turn 0 -1 settings
+crown 1 0 disconnected
+turn 2 -1 settings
+tick 30002 0 disconnected
+turn 30003 1 disconnected

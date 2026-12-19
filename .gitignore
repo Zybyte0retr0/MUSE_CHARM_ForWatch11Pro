@@ -23,3 +23,17 @@ logo-cezbyte.png
 cezbyte_pixels.h
 abertura.html
 abertura.png
+/third-party/
+/reports/
+*.su
+*.o
+*.ppm
+*.dump
+sdkconfig*
+*mgst_*
+firmware/core/sprites.h
+simulator/avatar.png
+simulator/sprites.png
+/assets/
+/third-party
+*.rgb565

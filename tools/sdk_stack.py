@@ -37,7 +37,7 @@ def audit(work):
     print('bytes\tlimite\ttriagem\tfuncao\torigem_candidata')
     for size, name in sorted(warnings, key=lambda item: -int(item[0])):
         origin = origins[re.sub(r'\.\d+$','',name)]
-        priority = ('ALTO' if int(size)>=1024 else 'MÉDIO' if int(size)>=512 else 'BAIXO')
+        priority = ('CRÍTICO' if int(size)>=1024 else 'ALTO' if int(size)>=512 else 'MÉDIO')
         print(size, limits[0], priority, name, ', '.join(sorted(origin)) or 'NÃO DETERMINADO', sep='\t')
 
 if __name__ == '__main__':

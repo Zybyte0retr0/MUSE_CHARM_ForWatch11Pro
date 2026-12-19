@@ -49,5 +49,5 @@ void ble_lost(ble_link_mgr *b,uint32_t now) {
     njy_disconnect(b->njy);
     njy_opus_clear(b->opus);
     /* Rascunho e destinatário pertencem ao chat. Nunca repetir uma tentativa. */
-    if (b->chat) (void)chat_step(&b->chat->machine,LOST,(njy_bytes){0});
+    if (b->chat) (void)chat_step(&b->chat->machine,LOST,(njy_bytes){NULL,0});
 }

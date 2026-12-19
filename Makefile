@@ -119,3 +119,16 @@ scenarios: storage
 	  build/$$name; \
 	done
 ci: scenarios
+
+MGLS = $(SDK)/xplat/mg_link_setup
+SETUP_SRC = $(wildcard $(MGLS)/src/*.c) $(MGLS)/src/crypto/mgls_crypto_builtin.c $(MGLS)/src/crypto/mgls_uecc.c
+PORT_SRC = $(sort $(DRAW) $(CORE) $(LINK) $(STORE) $(AUDIO) $(SOURCES)) firmware/port/app.c muse/setup_port.c
+.PHONY: port
+port:
+	mkdir -p build/setup
+	set -e; for f in $(SETUP_SRC); do \
+	  $(CC) -std=c11 $(SAN) $(SDKINC) -I$(MGLS)/src -I$(MGLS)/src/crypto -c "$$f" -o "build/setup/$$(basename "$$f").o"; \
+	done
+	$(CC) $(WARN) $(SAN) $(ASSETS) $(INC) $(SDKINC) $(PORT_SRC) firmware/host/port_test.c build/setup/*.o -o build/port
+	build/port
+ci: port

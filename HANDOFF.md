@@ -41,3 +41,7 @@ No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU
 ## Cenários no PC
 
 `make scenarios` inclui bateria, queda BLE, 10 alertas e reboot com corte de energia. O cenário de link usa um emoji dividido entre blocos UTF-16LE, perda da conexão e reconexão sem repetição. A prévia mantém somente a última notificação aceita e a apaga ao fechar.
+
+## Integração do laço
+
+`make port` executa a placa simulada, o adaptador de configuração da Meta e as transições originais. `cezware_bind` injeta a HAL e os contextos antes da partida. A marca aparece por 1,4 s sem atraso bloqueante. Sem transporte, on_send recusa saída. A rotina consome apenas quadros de alerta e retorno de transcrição na entrada NJY. A pilha BLE, a credencial, o codec Opus e a sessão real do Muse não estão ativos. A tarefa dona da UI deve serializar as chamadas.

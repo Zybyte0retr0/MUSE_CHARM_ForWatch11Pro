@@ -21,7 +21,7 @@ njy_status charm_notification(charm *m,const uint8_t *data,size_t len,uint32_t n
     njy_bytes title,body;
     rc=njy_alert_fields(f.payload,&title,&body);
     if (rc) return rc;
-    m->alert=(charm_alert){0};
+    m->alert=(charm_alert){.title="",.body=""};
     memcpy(m->alert.title,title.data,title.size);
     memcpy(m->alert.body,body.data,body.size);
     m->last_alert++;

@@ -14,7 +14,7 @@ static void go(charm *m, charm_state s, uint32_t now)
     if ((m->s == S_NOTIFICATION && s != S_NOTIFICATION) || s == S_DISCONNECTED ||
         s == S_REBOOT || s == S_LOW) {
         m->pending = 0;
-        m->alert = (charm_alert){0};
+        m->alert = (charm_alert){.title="",.body=""};
     }
     if (s == S_WA_CONFIRM || s == S_DISCONNECTED || s == S_LOW || s == S_REBOOT) m->touch = 0;
     if (s != S_WA_CONFIRM && s != S_WA_QR) {
@@ -81,7 +81,7 @@ dispatch: /* Eventos físicos geram no máximo um evento lógico. Sem recursão.
             else {
                 if (y >= 17 && y < 33 && m->brightness + step >= 1 && m->brightness + step <= 5) m->brightness = (uint8_t)(m->brightness + step);
                 if (y >= 33 && y < 49 && m->volume + step >= 0 && m->volume + step <= 5) m->volume = (uint8_t)(m->volume + step);
-                if (y >= 49 && y < 66) { m->dnd = !m->dnd; if (m->dnd) { m->pending = 0; m->alert = (charm_alert){0}; } }
+                if (y >= 49 && y < 66) { m->dnd = !m->dnd; if (m->dnd) { m->pending = 0; m->alert = (charm_alert){.title="",.body=""}; } }
                 m->since = now; /* mexeu: não fecha por tempo */
             }
         }

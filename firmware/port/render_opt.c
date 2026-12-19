@@ -5,7 +5,7 @@ typedef struct { int x,y,w,h; } rect;
 
 static rect damage(const render_opt *r,const charm *m,int screen,int frame,int shift,
                    int pressed,uint32_t update) {
-    rect full={0,0,UI_W,UI_H}, empty={0};
+    rect full={0,0,UI_W,UI_H}, empty={0,0,0,0};
     if (!r->valid || r->screen!=screen) return full;
     if (screen<0) return empty;
     if (m->s==S_SETTINGS) {

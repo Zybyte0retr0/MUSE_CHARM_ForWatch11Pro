@@ -12,10 +12,19 @@ S=third-party/muse-gadget-sdk
 X=$S/xplat
 O=$(mktemp -d "${TMPDIR:-/tmp}/cezware.XXXXXX")
 echo "$O"
-for f in firmware/core/*.c firmware/branding/*.c firmware/muse/*.c \
+M=$X/mg_link_setup
+for f in firmware/core/*.c firmware/branding/*.c firmware/muse/*.c firmware/port/*.c \
+         firmware/storage/*.c firmware/audio/*.c njy_proto/src/*.c muse/setup_port.c muse/presentation.c \
+         "$M"/src/*.c "$M"/src/crypto/mgls_crypto_builtin.c "$M"/src/crypto/mgls_uecc.c \
+         "$X"/mg_device_session/src/*.c \
          "$X"/libsbc/src/sbc.c "$X"/libsbc/src/bits.c; do
-    "$B/clang" -target pi32v2 -mcpu=r3 -std=gnu11 -Os -Wall -ffunction-sections -fdata-sections \
+    case "$f" in
+        third-party/*) warn="" ;;
+        *) warn="-Wall -Wextra -Werror" ;;
+    esac
+    "$B/clang" -target pi32v2 -mcpu=r3 -std=gnu11 -Os $warn -ffunction-sections -fdata-sections \
       -I"$B/../include" -I"$S/protocols" -I"$X/libsbc/include" -Injy_proto/include \
+      -I"$M/include" -I"$M/src" -I"$M/src/crypto" -I"$X/mg_device_session/include" \
       -c "$f" -o "$O/$(basename "$f" .c).o"
 done
 "$B/ld" -r -Map="$O/cezware.map" "$O"/*.o -o "$O/cezware.rel"

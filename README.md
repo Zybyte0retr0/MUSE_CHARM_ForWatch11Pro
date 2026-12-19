@@ -1,5 +1,7 @@
 # CEZBYTE CHARM · Watch 11 Pro
 
+**CezWare é uma ferramenta de firmware desenvolvida pela CEZBYTE para o projeto CEZBYTE CHARM.** O código próprio está sob [licença proprietária da CEZBYTE](LICENSE), com todos os direitos reservados. Componentes de terceiros mantêm suas próprias licenças.
+
 O **CEZBYTE CHARM** é um projeto para integrar o Muse ao Watch 11 Pro com o firmware CezWare. O iPhone 16e fará a ponte com a internet. O plano inclui conectar o WhatsApp por QR Code e enviar mensagens em português por áudio ou voz transcrita.
 
 **Versão experimental para simulação.** O módulo NJY, o adaptador do SDK da Meta e a abertura LVGL foram testados separadamente. A integração com o relógio físico e o WhatsApp real segue pendente.

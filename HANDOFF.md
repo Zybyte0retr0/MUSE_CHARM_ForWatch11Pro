@@ -45,3 +45,7 @@ No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU
 ## Integração do laço
 
 `make port` executa a placa simulada, o adaptador de configuração da Meta e as transições originais. `cezware_bind` injeta a HAL e os contextos antes da partida. A marca aparece por 1,4 s sem atraso bloqueante. Sem transporte, on_send recusa saída. A rotina consome apenas quadros de alerta e retorno de transcrição na entrada NJY. A pilha BLE, a credencial, o codec Opus e a sessão real do Muse não estão ativos. A tarefa dona da UI deve serializar as chamadas.
+
+## Liberação
+
+Leia [roteiro de bancada](docs/BRINGUP_PLAYBOOK.md). `sh scripts/check_release_readiness.sh` deve bloquear a placa atual. O proprietário mantém private/assets.sha256 com os hashes esperados da fonte, sprites e assinatura. A auditoria exige comparar os hashes, não gerar novamente o manifesto para contornar uma divergência. Os dois cabeçalhos privados e a captura BLE do chat nunca entram no repositório.

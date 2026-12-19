@@ -13,3 +13,7 @@ O núcleo C original está em firmware/core. Leia [medições e 20 maiores funç
 ## Fase 3
 
 `make core` testa estados, alerta, política de bateria (5% protege, 10% libera), coroa e watchdog. Apenas a confirmação explícita válida chama on_send. Um toque anterior à prévia é descartado. O vínculo de voz só deve sinalizar disponibilidade após autorização do serviço. O simulador web é demonstrativo.
+
+## Fase 4
+
+A seleção da placa é feita em firmware/hal. A implementação de laboratório injeta a tabela de funções. Modelos de painel, toque, flash e todos os sinais continuam em aberto. `sh tests/guard.sh` deve recusar TARGET_HARDWARE. O teste negativo precisará de uma fixture dedicada quando existir uma placa aprovada.

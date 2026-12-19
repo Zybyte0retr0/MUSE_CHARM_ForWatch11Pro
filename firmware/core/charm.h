@@ -2,6 +2,7 @@
  * Independe do chip. Espelha simulator/machine.js; os dois rodam tests/vectors.txt. */
 #ifndef CHARM_H
 #define CHARM_H
+#include "../hal/board_config.h"
 #include <stdint.h>
 
 typedef enum { S_DISCONNECTED, S_IDLE, S_SLEEPING, S_WAKE, S_LISTENING, S_THINKING,

@@ -40,15 +40,15 @@ bool charm_voice_event(charm_voice *v, charm_input in, const uint8_t *buf,
                        size_t size) {
   if (!v || !v->handle || (size && !buf))
     return false;
-  charm_state next = v->state;
+  charm_voice_state next = v->state;
   switch (in) {
   case VOICE_READY:
     if (v->state != MUSE_OFF && v->state != MUSE_FAILED)
       return false;
-    next = MUSE_IDLE;
+    next = MUSE_VOICE_IDLE;
     break;
   case VOICE_HOLD:
-    if (v->state != MUSE_IDLE)
+    if (v->state != MUSE_VOICE_IDLE)
       return false;
     next = MUSE_LISTEN;
     break;
@@ -69,7 +69,7 @@ bool charm_voice_event(charm_voice *v, charm_input in, const uint8_t *buf,
   case VOICE_END:
     if (v->state != MUSE_SPEAK && v->state != MUSE_THINK)
       return false;
-    next = MUSE_IDLE;
+    next = MUSE_VOICE_IDLE;
     break;
   case VOICE_LOST:
     next = MUSE_OFF;

@@ -29,7 +29,7 @@ int main(void) {
   assert(charm_voice_event(&v, VOICE_RELEASE, NULL, 0));
   assert(!charm_voice_event(&v, VOICE_RELEASE, NULL, 0));
   assert(charm_voice_event(&v, VOICE_REPLY, bytes, 2));
-  assert(charm_voice_event(&v, VOICE_END, NULL, 0) && v.state == MUSE_IDLE);
+  assert(charm_voice_event(&v, VOICE_END, NULL, 0) && v.state == MUSE_VOICE_IDLE);
   assert(charm_voice_event(&v, VOICE_HOLD, NULL, 0));
   assert(!charm_voice_event(&v, VOICE_AUDIO, bytes + 1, 1) &&
          v.state == MUSE_FAILED);

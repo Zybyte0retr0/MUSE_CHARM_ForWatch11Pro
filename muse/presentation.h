@@ -23,12 +23,12 @@ bool charm_tick(charm_player *, uint32_t now, uint16_t *id, uint16_t *frame);
 /* A camada de voz recebe a conexão autorizada pelo transporte, nunca o chat. */
 typedef enum {
   MUSE_OFF,
-  MUSE_IDLE,
+  MUSE_VOICE_IDLE,
   MUSE_LISTEN,
   MUSE_THINK,
   MUSE_SPEAK,
   MUSE_FAILED
-} charm_state;
+} charm_voice_state;
 typedef enum {
   VOICE_READY,
   VOICE_HOLD,
@@ -39,7 +39,7 @@ typedef enum {
   VOICE_LOST
 } charm_input;
 typedef struct {
-  charm_state state;
+  charm_voice_state state;
   void *user;
   bool (*handle)(void *, charm_input, const uint8_t *, size_t);
 } charm_voice;

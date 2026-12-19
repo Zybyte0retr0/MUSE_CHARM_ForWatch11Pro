@@ -7,12 +7,54 @@
 #else
 #define CHARM_NOINLINE
 #endif
-void charm_init(charm *m) { *m = (charm){ .s = S_DISCONNECTED, .battery = 255, .brightness = 4, .volume = 3 }; }
+void charm_init(charm *m) { *m = (charm){ .s = S_DISCONNECTED, .battery = 255, .sleep_ms = 30000, .brightness = 4, .volume = 3 }; }
 
-static void go(charm *m, charm_state s, uint32_t now) { m->s = s; m->since = now; }
+static void go(charm *m, charm_state s, uint32_t now)
+{
+    if ((m->s == S_NOTIFICATION && s != S_NOTIFICATION) || s == S_DISCONNECTED ||
+        s == S_REBOOT || s == S_LOW) {
+        m->pending = 0;
+        m->alert = (charm_alert){0};
+    }
+    if (s == S_WA_CONFIRM || s == S_DISCONNECTED || s == S_LOW || s == S_REBOOT) m->touch = 0;
+    if (s != S_WA_CONFIRM && s != S_WA_QR) {
+        m->bmp = 0;
+        m->bmp_w = m->bmp_h = 0;
+    }
+    m->s = s;
+    m->since = now;
+}
+
+void charm_battery(charm *m, uint8_t percent, uint32_t now)
+{
+    m->battery = percent <= 100 ? percent : 255;
+    if (m->s == S_REBOOT) return;
+    if (percent <= 5 && !m->critical) {
+        m->critical = 1;
+        go(m, S_LOW, now);
+    } else if (m->critical && percent >= 10 && percent <= 100) {
+        m->critical = 0;
+        go(m, m->connected ? S_IDLE : S_DISCONNECTED, now);
+    }
+}
+
+void charm_silence(charm *m, uint32_t now)
+{
+    if (m->s == S_LISTENING || m->s == S_WA_REC || m->s == S_WA_TALK) {
+        m->touch = 0;
+        go(m, S_SILENT, now);
+    }
+}
 
 void charm_step(charm *m, charm_event ev, uint32_t now, int value)
 {
+dispatch: /* Eventos físicos geram no máximo um evento lógico. Sem recursão. */
+    if (m->critical) {
+        if (ev == EV_CONNECT || ev == EV_DISCONNECT) m->connected = ev == EV_CONNECT;
+        if (ev == EV_TICK && now - m->since >= 3000 && m->s == S_LOW) go(m, S_SLEEPING, now);
+        if (ev == EV_CROWN || ev == EV_DOWN) go(m, S_LOW, now);
+        return;
+    }
     charm_state s = m->s;
     int wa = s >= S_WA_TALK && s <= S_WA_QR; /* fluxo do WhatsApp em andamento */
     int menu = s == S_SETTINGS || s == S_ABOUT;
@@ -20,6 +62,7 @@ void charm_step(charm *m, charm_event ev, uint32_t now, int value)
     int busy = wa || menu || s == S_LISTENING || s == S_THINKING || s == S_MAKING || s == S_SPEAKING;
     /* Muse só na tela inicial: nada dele acontece dentro do WhatsApp */
     if (s == S_REBOOT) return;
+    if (ev == EV_DOWN && (value < 0 || value/1000 > 100 || value%1000 > 100)) return;
     if (s >= S_WA && (ev == EV_MUSE || ev == EV_MAKING || ev == EV_PRESS)) return;
 
     switch (ev) {
@@ -30,7 +73,7 @@ void charm_step(charm *m, charm_event ev, uint32_t now, int value)
     case EV_UP: {
         int t = m->touch;
         m->touch = 0;
-        if (t == 2) charm_step(m, EV_RELEASE, now, 0);
+        if (t == 2) { ev = EV_RELEASE; value = 0; goto dispatch; }
         else if (t == 1 && s == S_SETTINGS) { /* bateria, brilho, volume, não perturbe | reiniciar, sobre */
             int y = m->touch_y, x = m->touch_x, step = x >= 73 ? 1 : x >= 45 ? -1 : 0;
             if (y >= 84) go(m, S_ABOUT, now);
@@ -38,16 +81,16 @@ void charm_step(charm *m, charm_event ev, uint32_t now, int value)
             else {
                 if (y >= 17 && y < 33 && m->brightness + step >= 1 && m->brightness + step <= 5) m->brightness = (uint8_t)(m->brightness + step);
                 if (y >= 33 && y < 49 && m->volume + step >= 0 && m->volume + step <= 5) m->volume = (uint8_t)(m->volume + step);
-                if (y >= 49 && y < 66) { m->dnd = !m->dnd; if (m->dnd) m->pending = 0; }
+                if (y >= 49 && y < 66) { m->dnd = !m->dnd; if (m->dnd) { m->pending = 0; m->alert = (charm_alert){0}; } }
                 m->since = now; /* mexeu: não fecha por tempo */
             }
         }
         else if (t == 1 && s == S_ABOUT) go(m, S_SETTINGS, now);
-        else if (t == 1) charm_step(m, s == S_WA_CONFIRM && m->touch_y >= 75 ? EV_WA_SEND : EV_TAP, now, 0);
+        else if (t == 1) { ev = s == S_WA_CONFIRM && m->touch_y >= 75 ? EV_WA_SEND : EV_TAP; value = 0; goto dispatch; }
         break;
     }
     case EV_CROWN:
-        if (s == S_SLEEPING) charm_step(m, EV_TAP, now, 0);
+        if (s == S_SLEEPING) { ev = EV_TAP; value = 0; goto dispatch; }
         else if (menu) go(m, home, now);
         else if (s == S_IDLE || s == S_WAKE) go(m, S_SLEEPING, now);
         else if (s != S_DISCONNECTED) go(m, S_IDLE, now);
@@ -55,7 +98,7 @@ void charm_step(charm *m, charm_event ev, uint32_t now, int value)
     case EV_TURN:
         if (s == S_IDLE || s == S_WAKE || s == S_DONE || s == S_NOTIFICATION || (s == S_DISCONNECTED && value < 0)) {
             if (value < 0) go(m, S_SETTINGS, now); /* giro contrário ao do WhatsApp */
-            else charm_step(m, EV_WA, now, 0);
+            else { ev = EV_WA; value = 0; goto dispatch; }
         }
         break;
     case EV_CONNECT: m->connected = 1; m->attempts = 0; go(m, S_IDLE, now); break;
@@ -76,10 +119,15 @@ void charm_step(charm *m, charm_event ev, uint32_t now, int value)
         else if (s == S_WA_REC) go(m, S_WA_CONFIRM, now);
         break;
     case EV_WA: if (m->connected && !busy) go(m, S_WA, now); break;
-    case EV_WA_TALK: if (s == S_WA) go(m, S_WA_TALK, now); break;
-    case EV_WA_REC: if (s == S_WA) go(m, S_WA_REC, now); break;
+    case EV_WA_TALK: if (s == S_WA) { m->recording_audio=0; go(m, S_WA_TALK, now); } break;
+    case EV_WA_REC: if (s == S_WA) { m->recording_audio=1; go(m, S_WA_REC, now); } break;
     case EV_WA_READY: if (s == S_WA_TRANSCRIBING) go(m, S_WA_CONFIRM, now); break;
-    case EV_WA_SEND: if (s == S_WA_CONFIRM) go(m, S_WA_SENDING, now); break;
+    case EV_WA_SEND:
+        if (s == S_WA_CONFIRM && m->connected && now - m->since < 60000) {
+            go(m, S_WA_SENDING, now); /* consome a confirmação antes de chamar a ponte */
+            if (m->on_send && m->on_send(m->send_ctx, m->recording_audio)) go(m, S_ERROR, now);
+        }
+        break;
     case EV_WA_SENT: if (s == S_WA_SENDING) go(m, value ? S_DONE : S_ERROR, now); break;
     case EV_WA_QR:
         if (value) { if (s == S_WA) go(m, S_WA_QR, now); }
@@ -100,15 +148,15 @@ void charm_step(charm *m, charm_event ev, uint32_t now, int value)
     case EV_MAKING: if (m->connected) go(m, S_MAKING, now); break;
     case EV_NOTIFY:
         if (!m->connected || m->dnd) break;
-        if (busy) m->pending = 1;
+        if (busy || s == S_WA) m->pending = 1;
         else { m->pending = 0; go(m, S_NOTIFICATION, now); }
         break;
     case EV_TICK: {
         uint32_t age = now - m->since, limit;
         if (m->touch == 1 && now - m->touch_at >= 300 && !menu) {
             m->touch = 2;
-            if (s == S_WA) charm_step(m, m->touch_y < 50 ? EV_WA_TALK : EV_WA_REC, now, 0);
-            else if (s == S_IDLE || s == S_WAKE || s == S_DONE || s == S_NOTIFICATION) charm_step(m, EV_PRESS, now, 0);
+            if (s == S_WA) { ev = m->touch_y < 50 ? EV_WA_TALK : EV_WA_REC; value = 0; goto dispatch; }
+            else if (s == S_IDLE || s == S_WAKE || s == S_DONE || s == S_NOTIFICATION) { ev = EV_PRESS; value = 0; goto dispatch; }
             break;
         }
         if (s == S_DISCONNECTED) {
@@ -118,7 +166,7 @@ void charm_step(charm *m, charm_event ev, uint32_t now, int value)
             break;
         }
         if (s == S_IDLE && m->pending) { m->pending = 0; go(m, S_NOTIFICATION, now); break; }
-        limit = s == S_WAKE ? 1500 : s == S_DONE ? 1200 : s == S_NOTIFICATION ? 5000 : s == S_IDLE ? 30000
+        limit = s == S_WAKE ? 1500 : s == S_DONE ? 1200 : s == S_NOTIFICATION ? 5000 : s == S_SILENT ? 2000 : s == S_IDLE ? m->sleep_ms
               : (s == S_THINKING || s == S_SPEAKING || s == S_MAKING || s == S_WA_QR) ? 120000
               : (s == S_WA || s == S_WA_SENDING) ? 30000
               : (s == S_WA_TALK || s == S_WA_REC || s == S_WA_TRANSCRIBING || s == S_WA_CONFIRM) ? 60000 : 0;
@@ -159,6 +207,7 @@ int charm_frame(const charm *m, uint32_t now)
     case S_NOTIFICATION: return A_NOTIFICATION * 8 + (int)(age / 150 % 8);
     case S_SLEEPING: return A_SLEEP * 8 + (int)(now / 500 % 6);     /* 01-06: dormindo */
     case S_DISCONNECTED: return A_SLEEP * 8 + (int)(now / 500 % 8); /* 01-08: inclui sem conexão */
+    case S_IDLE: return A_IDLE * 8 + (int)(now / (age >= 10000 ? 500u : 200u) % 8);
     default: return A_IDLE * 8 + (int)(now / 200 % 8);
     }
 }
@@ -224,7 +273,7 @@ static int glyph(const char **s)
     *s = (const char *)p;
     for (int i = 0; i < FONT_N; i++)
         if (FONT_CODE[i] == code) return i;
-    return 0;
+    return 31; /* ? se faltar o glifo */
 }
 
 static int text_w(const char *s)
@@ -423,6 +472,16 @@ void charm_render(const charm *m, uint32_t now, uint16_t *band, int w, int h, in
     int side = w < h ? w : h;
     int cx = w / 2, cy = h * 47 / 100;
 
+    if (m->s == S_LOW || m->s == S_SILENT || m->s == S_SLEEPING) {
+        const char *msg = m->s == S_LOW ? "Bateria crítica" : "Nada ouvido";
+        int left = (w - text_w(msg))/2;
+        for (int y = y0; y < y0+rows; y++)
+            for (int x = 0; x < w; x++) {
+                int a = m->s == S_SLEEPING ? 0 : text_a(msg,left,h/2,x,y);
+                band[(y-y0)*w+x] = rgb(a,a,a);
+            }
+        return;
+    }
     if (m->s == S_SETTINGS || m->s == S_ABOUT || m->s == S_REBOOT) {
         for (int y = y0; y < y0 + rows; y++)
             for (int x = 0; x < w; x++) band[(y - y0) * w + x] = menu_px(m, x, y, w, h);
@@ -435,6 +494,8 @@ void charm_render(const charm *m, uint32_t now, uint16_t *band, int w, int h, in
     }
     int mic = m->s == S_LISTENING || m->s == S_WA_TALK || m->s == S_WA_REC;
     int sw = side * 360 / 410, sh = sw * SPRITE_H / SPRITE_W; /* 4x na tela de 410 */
+    int alert = m->s == S_NOTIFICATION && m->alert.body[0];
+    if (alert) { sw = side/3; sh=sw*SPRITE_H/SPRITE_W; cy=h/4; }
     int ax = cx - sw / 2, ay = cy - sh / 2, frame = charm_frame(m, now);
     static uint16_t up[SPRITE_W], down[SPRITE_W];
 
@@ -456,6 +517,30 @@ void charm_render(const charm *m, uint32_t now, uint16_t *band, int w, int h, in
             int ix = x - cx, iy = y - h * 93 / 100, ir = side / 40;
             if (mic && ix * ix + iy * iy <= ir * ir) c = rgb(216, 38, 44);
             band[(y - y0) * w + x] = c;
+        }
+    }
+    if (alert) {
+        int left=w/12;
+        for (int y=y0;y<y0+rows;y++) {
+            int dy=y-h/2;
+            if (dy<0 || dy>=4*FONT_H) continue;
+            int line_no=dy/FONT_H;
+            const char *s=line_no ? m->alert.body : m->alert.title;
+            int x=left, line_idx=line_no?1:0;
+            while (*s) {
+                const char *start=s;
+                int width=FONT_W[glyph(&s)];
+                if (x+width>w-left) {
+                    if (!line_no || ++line_idx>line_no) break;
+                    x=left;
+                }
+                if (line_idx==line_no && x+width<=w)
+                    for (int u=0;u<width;u++) {
+                        int a=text_a(start,x,FONT_H/2,x+u,dy%FONT_H);
+                        band[(y-y0)*w+x+u]=line_no?rgb(a,a,a):rgb(a,a*3/4,0);
+                    }
+                x+=width;
+            }
         }
     }
     if (m->s == S_MAKING) tesseract(band, w, y0, rows, cx, cy, side * 22 / 100, now);

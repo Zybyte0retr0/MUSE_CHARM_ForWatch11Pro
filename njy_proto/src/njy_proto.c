@@ -250,12 +250,8 @@ njy_status njy_dispatch(njy_link *l, const uint8_t *data, size_t length) {
     c->receive(c->user, NJY_PHONE, p[0], empty, empty);
     break;
   case 11: {
-    if (n < 5 || p[1] > 98 || !p[2] || p[2] > 100 || n != 5u + p[1] + p[2] ||
-        p[3 + p[1]] != ':' || p[4 + p[1]] != ' ')
-      return NJY_FRAME;
-    njy_bytes title = {p + 3, p[1]}, body = {p + 5 + p[1], p[2]};
-    if (!utf8(title) || !utf8(body))
-      return NJY_FRAME;
+    njy_bytes title, body;
+    if (njy_alert_fields(f.payload,&title,&body)) return NJY_FRAME;
     c->receive(c->user, NJY_ALERT, p[0], title, body);
     break;
   }
@@ -321,4 +317,14 @@ njy_status njy_opus_drain_one(njy_opus_ring *q, njy_link *l, uint8_t ctrl) {
 }
 void njy_opus_clear(njy_opus_ring *q) {
   if (q) memset(q,0,sizeof *q);
+}
+
+njy_status njy_alert_fields(njy_bytes b,njy_bytes *title,njy_bytes *body) {
+    const uint8_t *p=b.data;
+    size_t n=b.size;
+    if (!p || !title || !body || n < 5 || p[1] > 98 || !p[2] || p[2] > 100 ||
+        n != 5u + p[1] + p[2] || p[3+p[1]]!=':' || p[4+p[1]]!=' ') return NJY_FRAME;
+    *title=(njy_bytes){p+3,p[1]};
+    *body=(njy_bytes){p+5+p[1],p[2]};
+    return utf8(*title) && utf8(*body) ? NJY_OK : NJY_FRAME;
 }

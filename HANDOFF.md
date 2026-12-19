@@ -9,3 +9,7 @@ O núcleo C original está em firmware/core. Leia [medições e 20 maiores funç
 ## Fase 2
 
 `make fuzz test` valida o fluxo NJY por byte, segmentos de texto, UTF-8/UTF-16LE e Opus já codificado. Uma instância por conexão e um único dono serial. O prazo de 500 ms é hipótese de bancada. Após perda do link, zere a remontagem e a fila. Não há codec Opus ou transporte físico aqui. Os callbacks de chat aguardam captura sanitizada. Nenhum opcode de chat foi presumido.
+
+## Fase 3
+
+`make core` testa estados, alerta, política de bateria (5% protege, 10% libera), coroa e watchdog. Apenas a confirmação explícita válida chama on_send. Um toque anterior à prévia é descartado. O vínculo de voz só deve sinalizar disponibilidade após autorização do serviço. O simulador web é demonstrativo.

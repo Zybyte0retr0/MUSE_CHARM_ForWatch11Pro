@@ -45,3 +45,11 @@ fuzz:
 	mkdir -p build
 	$(CC) $(WARN) $(SAN) $(INC) $(SOURCES) tests/test_njy_fuzz.c -o build/fuzz
 	build/fuzz
+
+CORE = firmware/core/charm.c firmware/core/events.c firmware/port/controls.c
+.PHONY: core
+core:
+	mkdir -p build
+	$(CC) $(WARN) $(SAN) $(INC) -DCHARM_TEST_ASSETS $(CORE) $(SOURCES) tests/test_core.c -o build/core
+	build/core
+	node --test tests/test_states.js

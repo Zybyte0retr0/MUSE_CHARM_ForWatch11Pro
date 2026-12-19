@@ -79,6 +79,7 @@ njy_status njy_feed(njy_stream *, uint8_t byte, uint32_t now, njy_complete, void
 njy_status njy_utf8_to_le(njy_bytes, uint8_t *, size_t, size_t *);
 njy_status njy_le_to_utf8(njy_bytes, uint8_t *, size_t, size_t *);
 njy_status njy_utf8_prefix(njy_bytes, size_t, size_t *);
+njy_status njy_alert_fields(njy_bytes, njy_bytes *, njy_bytes *);
 njy_status njy_alert_payload(uint8_t, njy_bytes, njy_bytes, uint8_t *, size_t, size_t *);
 #define NJY_OPUS_SLOTS 8
 typedef struct {

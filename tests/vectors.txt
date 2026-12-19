@@ -163,3 +163,21 @@ crown 1 0 disconnected
 turn 2 -1 settings
 tick 30002 0 disconnected
 turn 30003 1 disconnected
+case toque durante a transcricao nao autoriza
+connect 0 0 idle
+turn 1 1 wa
+wa_talk 2 0 wa_talk
+release 3 0 wa_transcribing
+down 4 90 wa_transcribing
+wa_ready 5 0 wa_confirm
+up 6 0 wa_confirm
+disconnect 7 0 disconnected
+connect 8 0 idle
+wa_send 9 0 idle
+case expirou antes do tick
+connect 0 0 idle
+turn 1 1 wa
+wa_rec 2 0 wa_rec
+release 3 0 wa_confirm
+wa_send 60003 0 wa_confirm
+tick 60004 0 idle

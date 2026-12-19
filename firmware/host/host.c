@@ -28,7 +28,7 @@ static int run_vectors(const char *path)
     static const char *const ST[] = { "disconnected", "idle", "sleeping", "wake", "listening", "thinking",
                                       "making", "speaking", "done", "notification", "error",
                                       "wa", "wa_talk", "wa_rec", "wa_transcribing", "wa_confirm", "wa_sending", "wa_qr",
-                                      "settings", "about", "reboot" };
+                                      "settings", "about", "low", "silent", "reboot" };
     FILE *f = fopen(path, "r");
     assert(f);
     char text[128], ev[20], st[20];

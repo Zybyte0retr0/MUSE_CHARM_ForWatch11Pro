@@ -7,7 +7,7 @@
 typedef enum { S_DISCONNECTED, S_IDLE, S_SLEEPING, S_WAKE, S_LISTENING, S_THINKING,
                S_MAKING, S_SPEAKING, S_DONE, S_NOTIFICATION, S_ERROR,
                S_WA, S_WA_TALK, S_WA_REC, S_WA_TRANSCRIBING, S_WA_CONFIRM, S_WA_SENDING, S_WA_QR,
-               S_SETTINGS, S_ABOUT, S_REBOOT /* o porte chama hal_reboot() ao ver S_REBOOT */ } charm_state;
+               S_SETTINGS, S_ABOUT, S_LOW, S_SILENT, S_REBOOT /* o porte chama hal_reboot() ao ver S_REBOOT */ } charm_state;
 typedef enum { EV_CONNECT, EV_DISCONNECT, EV_RETRY, EV_TAP, EV_PRESS, EV_RELEASE,
                EV_CANCEL, EV_MUSE, EV_MAKING, EV_NOTIFY, EV_TICK,
                EV_WA, EV_WA_TALK, EV_WA_REC, EV_WA_READY, EV_WA_SEND, EV_WA_SENT, EV_WA_QR,
@@ -16,8 +16,15 @@ typedef enum { EV_CONNECT, EV_DISCONNECT, EV_RETRY, EV_TAP, EV_PRESS, EV_RELEASE
 enum { MUSE_IDLE = 0, MUSE_THINKING = 2, MUSE_RESPONDING = 3, MUSE_DONE = 4, MUSE_ERROR = 5 };
 #define CHARM_MAX_RETRIES 6
 
+typedef struct { char title[99], body[101]; } charm_alert;
 typedef struct {
     charm_state s;
+    uint32_t sleep_ms, last_alert;
+    charm_alert alert;
+    uint8_t critical, recording_audio;
+    /* O chamador guarda o rascunho. Retorno zero indica tentativa aceita localmente. */
+    int (*on_send)(void *ctx, int audio);
+    void *send_ctx;
     uint32_t since;
     uint8_t connected, attempts, pending;
     uint8_t brightness; /* 1..5; o porte aplica na luz da tela */
@@ -33,6 +40,8 @@ typedef struct {
 } charm;
 
 void charm_init(charm *m);
+void charm_battery(charm *m, uint8_t percent, uint32_t now);
+void charm_silence(charm *m, uint32_t now);
 void charm_step(charm *m, charm_event ev, uint32_t now_ms, int value);
 /* Uso: segurar a tela fala com o Muse; girar o botão abre o WhatsApp (única entrada) (cima TRANSCREVER, baixo GRAVAR,
  * segurar e soltar; na confirmação, tocar embaixo envia); apertar o botão volta ou cancela. Girar ao contrário (EV_TURN com value < 0) abre Configurações.

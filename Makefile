@@ -38,3 +38,10 @@ rcsp:
 .PHONY: browser
 browser: rcsp
 	python3 tests/simulator_browser.py
+
+SAN = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all
+.PHONY: fuzz
+fuzz:
+	mkdir -p build
+	$(CC) $(WARN) $(SAN) $(INC) $(SOURCES) tests/test_njy_fuzz.c -o build/fuzz
+	build/fuzz

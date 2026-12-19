@@ -44,4 +44,22 @@ typedef struct {
   chat_state state;
 } njy_chat;
 njy_status chat_step(njy_chat *, chat_action, njy_bytes);
+/* Somente eventos locais. Sem números de operação atribuídos ao chat. */
+typedef njy_status (*chat_send)(void *,njy_bytes);
+typedef struct {
+  njy_status (*request_qr)(void *);
+  njy_status (*list_chats)(void *);
+  chat_send send_text, send_audio;
+  void (*on_delivery_status)(void *,chat_state);
+  void (*on_error)(void *,njy_status);
+} njy_chat_ops;
+typedef struct {
+  njy_chat machine;
+  const njy_chat_ops *ops;
+  void *user;
+  uint8_t draft[NJY_TEXT_LIMIT];
+  size_t len;
+  int audio;
+} chat_adapter;
+void chat_bind(chat_adapter *, const njy_chat_ops *,void *);
 #endif

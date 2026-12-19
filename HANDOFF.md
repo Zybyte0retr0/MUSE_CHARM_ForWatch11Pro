@@ -5,3 +5,7 @@ CezWare é uma ferramenta da CEZBYTE. O ZIP privado foi incorporado seletivament
 ## Fase 1
 
 O núcleo C original está em firmware/core. Leia [medições e 20 maiores funções](docs/STACK_AND_MEMORY_BUDGET.md). O simulador público anterior continua separado da arte. Use os cabeçalhos privados somente no ambiente do proprietário. A licença da fonte está em firmware/core/OFL-Noto.txt.
+
+## Fase 2
+
+`make fuzz test` valida o fluxo NJY por byte, segmentos de texto, UTF-8/UTF-16LE e Opus já codificado. Uma instância por conexão e um único dono serial. O prazo de 500 ms é hipótese de bancada. Após perda do link, zere a remontagem e a fila. Não há codec Opus ou transporte físico aqui. Os callbacks de chat aguardam captura sanitizada. Nenhum opcode de chat foi presumido.

@@ -50,7 +50,10 @@ njy_status njy_connect(njy_link *l, const njy_config *c) {
       !ident(c->product) || !c->capabilities.data || c->capabilities.size < 9 ||
       c->capabilities.size > 255)
     return NJY_FRAME;
-  *l = (njy_link){.config = *c, .connected = 1};
+  njy_config cfg = *c;
+  memset(l, 0, sizeof *l);
+  l->config = cfg;
+  l->connected = 1;
   return NJY_OK;
 }
 void njy_disconnect(njy_link *l) {
@@ -71,26 +74,8 @@ static njy_status send_frame(njy_link *l, uint8_t cmd, uint8_t ctrl,
 }
 
 static int utf8(njy_bytes b) {
-  for (size_t i = 0; i < b.size;) {
-    uint8_t c = b.data[i++];
-    if (!c)
-      return 0;
-    if (c < 128)
-      continue;
-    if (c < 194 || c > 244)
-      return 0;
-    unsigned count = c < 224 ? 1 : c < 240 ? 2 : 3;
-    if (count > b.size - i)
-      return 0;
-    uint8_t d = b.data[i];
-    if ((c == 224 && d < 160) || (c == 237 && d >= 160) ||
-        (c == 240 && d < 144) || (c == 244 && d >= 144))
-      return 0;
-    while (count--)
-      if ((b.data[i++] & 192) != 128)
-        return 0;
-  }
-  return 1;
+  size_t len;
+  return njy_utf8_prefix(b,b.size,&len)==NJY_OK;
 }
 static void clear_parts(njy_link *l) {
   l->used = 0;
@@ -278,4 +263,62 @@ njy_status njy_dispatch(njy_link *l, const uint8_t *data, size_t length) {
     return NJY_UNSUPPORTED;
   }
   return NJY_OK;
+}
+
+int njy_expire(njy_stream *s, uint32_t now) {
+  if (!s || !s->used || now-s->start < NJY_FRAME_MS) return 0;
+  s->used = 0;
+  return 1;
+}
+
+njy_status njy_feed(njy_stream *s, uint8_t b, uint32_t now,
+                    njy_complete done, void *ctx) {
+  if (!s || !done) return NJY_FRAME;
+  njy_expire(s, now);
+  if (!s->used) {
+    if (b != 0xbc) return NJY_OK;
+    s->start = now;
+  }
+  if (s->used == 2 && (b < 1 || b > 4)) {
+    s->used = 0;
+    if (b == 0xbc) { s->frame[s->used++] = b; s->start = now; }
+    return NJY_FRAME;
+  }
+  /* Uma vez conhecido N, todo byte até o checksum pertence ao quadro. */
+  s->frame[s->used++] = b;
+  if (s->used >= 5 && s->used == 5u+s->frame[3]) {
+    njy_frame f;
+    size_t n = s->used;
+    s->used = 0;
+    njy_status rc = njy_decode(s->frame, n, &f);
+    if (rc == NJY_OK) done(ctx, s->frame, n);
+    return rc;
+  }
+  return NJY_OK;
+}
+
+njy_status njy_opus_push(njy_opus_ring *q, uint8_t seq, njy_bytes b) {
+  if (!q || !b.data || !b.size || b.size > 253) return NJY_FRAME;
+  if (q->count == NJY_OPUS_SLOTS) return NJY_FULL;
+  unsigned i = (q->head + q->count) % NJY_OPUS_SLOTS;
+  q->packet[i][0]=2;
+  q->packet[i][1]=seq;
+  memcpy(q->packet[i]+2,b.data,b.size);
+  q->size[i]=(uint8_t)(b.size+2);
+  ++q->count;
+  return NJY_OK;
+}
+njy_status njy_opus_drain_one(njy_opus_ring *q, njy_link *l, uint8_t ctrl) {
+  if (!q || !q->count) return NJY_STATE;
+  unsigned i=q->head;
+  njy_status rc=njy_voice(l,ctrl,(njy_bytes){q->packet[i],q->size[i]});
+  if (rc == NJY_OK) {
+    memset(q->packet[i],0,q->size[i]);
+    q->head=(i+1)%NJY_OPUS_SLOTS;
+    --q->count;
+  }
+  return rc;
+}
+void njy_opus_clear(njy_opus_ring *q) {
+  if (q) memset(q,0,sizeof *q);
 }

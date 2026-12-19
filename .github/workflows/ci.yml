@@ -1,0 +1,22 @@
+name: CezWare
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: cezware-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: SDK Muse na revisão do projeto
+        run: sh tools/fetch_sdk.sh
+      - name: Testes locais e orçamento de pilha
+        run: make ci
+        env:
+          ASAN_OPTIONS: halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1

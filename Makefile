@@ -53,3 +53,24 @@ core:
 	$(CC) $(WARN) $(SAN) $(INC) -DCHARM_TEST_ASSETS $(CORE) $(SOURCES) tests/test_core.c -o build/core
 	build/core
 	node --test tests/test_states.js
+
+SDK = third-party/muse-gadget-sdk
+SDKINC = -isystem $(SDK)/protocols -isystem $(SDK)/xplat/libsbc/include -isystem $(SDK)/xplat/mg_link_setup/include
+STACK_SRC = $(SOURCES) $(wildcard firmware/core/*.c firmware/port/*.c firmware/branding/*.c firmware/muse/*.c) muse/presentation.c muse/setup_port.c
+ASSETS ?= -DCHARM_TEST_ASSETS
+.PHONY: vectors budget ci
+vectors:
+	mkdir -p build
+	$(CC) -std=c11 $(SAN) $(SDKINC) -c $(SDK)/xplat/libsbc/src/sbc.c -o build/sbc.o
+	$(CC) -std=c11 $(SAN) $(SDKINC) -c $(SDK)/xplat/libsbc/src/bits.c -o build/bits.o
+	$(CC) $(WARN) $(SAN) $(ASSETS) $(SDKINC) firmware/host/host.c firmware/core/charm.c firmware/muse/muse.c build/sbc.o build/bits.o -o build/vectors
+	build/vectors tests/vectors.txt build/preview.ppm
+budget:
+	mkdir -p build/stack
+	set -e; for f in $(STACK_SRC); do \
+	  $(CC) $(WARN) -Os -fstack-usage -Wstack-usage=256 $(ASSETS) $(INC) $(SDKINC) -c "$$f" -o "build/stack/$$(basename "$$f").o"; \
+	done
+	sort -k2rn build/stack/*.su | head -20
+	size build/stack/*.o
+ci: test sanitize fuzz core vectors budget
+	sh tests/guard.sh

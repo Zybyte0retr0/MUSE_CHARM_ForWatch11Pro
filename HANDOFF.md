@@ -17,3 +17,7 @@ O núcleo C original está em firmware/core. Leia [medições e 20 maiores funç
 ## Fase 4
 
 A seleção da placa é feita em firmware/hal. A implementação de laboratório injeta a tabela de funções. Modelos de painel, toque, flash e todos os sinais continuam em aberto. `sh tests/guard.sh` deve recusar TARGET_HARDWARE. O teste negativo precisará de uma fixture dedicada quando existir uma placa aprovada.
+
+## Fase 5
+
+No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU e dados sintéticos. O SDK está fixado por hash. A etapa budget promove avisos de pilha acima de 256 bytes por função a erro no GCC e mostra as seções. A versão pública de tools/bluetooth/njy.py contém apenas o codec de teste.

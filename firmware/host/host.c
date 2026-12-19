@@ -87,7 +87,7 @@ static void test_frames(void)
     charm m = { .s = S_DONE };
     assert(charm_frame(&m, 0) == 32 && charm_frame(&m, 1199) == 39 && charm_frame(&m, 9000) == 39);
     m.s = S_SLEEPING;
-    for (int t = 0; t < 8000; t += 500) assert(charm_frame(&m, t) < 62); /* nunca mostra "sem conexão" */
+    for (uint32_t t = 0; t < 8000; t += 500) assert(charm_frame(&m, t) < 62); /* nunca mostra "sem conexão" */
     m.s = S_DISCONNECTED;
     assert(charm_frame(&m, 3500) == 63);
 }
@@ -108,7 +108,7 @@ static void preview(const char *path)
 {
     static const charm_state S[] = { S_IDLE, S_LISTENING, S_ERROR, S_NOTIFICATION, S_SETTINGS, S_ABOUT };
     static uint16_t screen[6][W * H];
-    uint16_t band[W * BAND];
+    static uint16_t band[W * BAND];
     for (int i = 0; i < 6; i++) {
         charm m = { .s = S[i], .connected = 1, .battery = 81, .brightness = 4, .volume = 3, .dnd = 1 };
         for (int y = 0; y < H; y += BAND) { /* mesma divisão em faixas que o relógio usaria */
@@ -124,7 +124,7 @@ static void preview(const char *path)
         for (int i = 0; i < 6; i++) {
             for (int x = 0; x < W; x++) {
                 uint16_t c = screen[i][y * W + x];
-                unsigned char px[3] = { (c >> 11) << 3, ((c >> 5) & 63) << 2, (c & 31) << 3 };
+                unsigned char px[3] = { (unsigned char)((c >> 11) << 3), (unsigned char)(((c >> 5) & 63) << 2), (unsigned char)((c & 31) << 3) };
                 fwrite(px, 1, 3, f);
             }
             if (i < 5)

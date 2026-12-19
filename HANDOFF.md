@@ -33,3 +33,7 @@ No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU
 ## Link
 
 `make link-test` modela estados e MTU, com recuo limitado. Autorização do serviço é explícita após a assinatura. O rascunho do chat é local e não é retransmitido. Ao cair a conexão a tela volta a desconectado e só mostra o Muse disponível após nova autorização. Intervalos simulados aguardam validação no iPhone.
+
+## Persistência e diagnóstico
+
+`make storage` usa dois setores independentes em RAM simulada. Cada registro tem 24 bytes lógicos, 5 de preferências. A HAL futura deve respeitar alinhamento, tamanho, ordem e barreiras reais de escrita. A seção .noinit de 12 bytes precisa ser preservada pelo linker e pela partida. O endpoint local crash_diagnostic só responde em Sobre com toque de 1,5 s. Nenhum áudio, texto ou identidade é persistido.

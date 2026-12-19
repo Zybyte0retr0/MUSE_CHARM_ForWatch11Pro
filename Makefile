@@ -101,3 +101,12 @@ link-test:
 	$(CC) $(WARN) $(SAN) $(ASSETS) $(INC) $(CORE) $(SOURCES) $(LINK) tests/test_link.c -o build/link
 	build/link
 ci: link-test
+
+STORE = firmware/storage/nv_store.c firmware/storage/crash_log.c
+STACK_SRC += $(STORE)
+.PHONY: storage
+storage:
+	mkdir -p build
+	$(CC) $(WARN) $(SAN) $(STORE) tests/scenarios/cenario_reboot_energia.c -o build/energy
+	build/energy
+ci: storage

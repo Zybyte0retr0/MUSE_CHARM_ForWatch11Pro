@@ -25,3 +25,7 @@ No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU
 ## Renderização
 
 `make render` compara as faixas e regiões alteradas com um framebuffer de referência do PC. Use `make render ASSETS=` somente com os dois cabeçalhos privados. A rotação de 90 graus usa LCD_WIDTH=480, LCD_HEIGHT=410 e LCD_SWAP_XY=1. A faixa de quatro linhas exige 3280 bytes, ou 6560 com transposição. A LUT de brilho é provisória.
+
+## Áudio
+
+`make audio` usa PCM mono 16 kHz, blocos de 10 ms e voz sintética. O teste aceita um caminho .pcm como argumento. A fila é opcional, 26 pacotes de 20 ms, suficiente para a pausa simulada de 500 ms. Testar limiar, ganho e microfone reais. Sem codec Opus, full-duplex físico ou envio. O SBC oficial do Muse segue separado.

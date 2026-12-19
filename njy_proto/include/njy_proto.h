@@ -81,7 +81,7 @@ njy_status njy_le_to_utf8(njy_bytes, uint8_t *, size_t, size_t *);
 njy_status njy_utf8_prefix(njy_bytes, size_t, size_t *);
 njy_status njy_alert_fields(njy_bytes, njy_bytes *, njy_bytes *);
 njy_status njy_alert_payload(uint8_t, njy_bytes, njy_bytes, uint8_t *, size_t, size_t *);
-#define NJY_OPUS_SLOTS 8
+#define NJY_OPUS_SLOTS 26 /* 520 ms a 20 ms por pacote */
 typedef struct {
     uint8_t packet[NJY_OPUS_SLOTS][255], size[NJY_OPUS_SLOTS];
     unsigned head, count;

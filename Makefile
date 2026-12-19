@@ -84,3 +84,12 @@ render:
 	$(CC) $(WARN) $(SAN) $(ASSETS) -DLCD_WIDTH=480 -DLCD_HEIGHT=410 -DLCD_SWAP_XY=1 -DLCD_OFFSET_X=3 -DLCD_OFFSET_Y=5 $(DRAW) tests/test_render.c -o build/render-rot
 	build/render-rot
 ci: render
+
+AUDIO = firmware/audio/audio_dsp.c
+STACK_SRC += $(AUDIO)
+.PHONY: audio
+audio:
+	mkdir -p build
+	$(CC) $(WARN) $(SAN) $(INC) $(AUDIO) $(SOURCES) tests/test_audio.c -o build/audio
+	build/audio
+ci: audio

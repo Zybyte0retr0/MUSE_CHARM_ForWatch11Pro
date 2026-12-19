@@ -48,6 +48,7 @@ void charm_step(charm *m, charm_event ev, uint32_t now_ms, int value);
  * segurar e soltar; na confirmação, tocar embaixo envia); apertar o botão volta ou cancela. Girar ao contrário (EV_TURN com value < 0) abre Configurações.
  * O porte precisa mandar EV_TICK pelo menos a cada 50 ms. */
 /* Quadro da animação (0 a 63: 8 animações x 8) no instante dado. */
+int charm_shift(const charm *m, uint32_t now_ms);
 int charm_frame(const charm *m, uint32_t now_ms);
 /* Desenha as linhas [y0, y0+rows) de uma tela w x h em RGB565. */
 void charm_render(const charm *m, uint32_t now_ms, uint16_t *band, int w, int h, int y0, int rows);

@@ -195,6 +195,12 @@ static uint16_t rgb(int r, int g, int b) { return (uint16_t)(((r >> 3) << 11) | 
 enum { A_IDLE, A_LISTENING, A_THINKING, A_SPEAKING, A_DONE, A_ERROR, A_NOTIFICATION, A_SLEEP };
 
 /* Quadro (0 a 63) da folha de sprites para o estado. Espelha frameOf() do simulador. */
+int charm_shift(const charm *m, uint32_t now)
+{
+    static const int8_t drift[] = {0,1,2,1,0,-1,-2,-1};
+    return m->s==S_IDLE ? drift[((now-m->since)/5000u)%8u] : 0;
+}
+
 int charm_frame(const charm *m, uint32_t now)
 {
     uint32_t age = now - m->since;
@@ -315,7 +321,7 @@ static CHARM_NOINLINE uint16_t wa_px(const charm *m, int x, int y, int w, int h)
         return !inside ? 0 : top ? rgb(245, 184, 0) : rgb(216, 38, 44);
     }
     if (m->s == S_WA_CONFIRM && y > h * 3 / 4)
-        return word_px("ENVIAR", w / 2, h * 7 / 8, scale, x, y) ? 0 : rgb(245, 184, 0);
+        return word_px("ENVIAR", w / 2, h * 7 / 8, scale, x, y) ? 0 : m->touch == 1 && m->touch_y >= 75 ? rgb(211,152,0) : rgb(245, 184, 0);
     if (!m->bmp || !m->bmp_w || !m->bmp_h) return 0;
     int k = (w * 9 / 10) / m->bmp_w, k2 = (h * 7 / 10) / m->bmp_h;
     if (k2 < k) k = k2;
@@ -470,7 +476,7 @@ void charm_render(const charm *m, uint32_t now, uint16_t *band, int w, int h, in
     /* A tarefa da UI é a única dona das duas linhas e dos vértices estáticos. */
     if (!m || !band || w<4 || h<4 || w>1024 || h>1024 || y0<0 || rows<=0 || rows>h-y0) return;
     int side = w < h ? w : h;
-    int cx = w / 2, cy = h * 47 / 100;
+    int cx = w / 2 + charm_shift(m,now), cy = h * 47 / 100;
 
     if (m->s == S_LOW || m->s == S_SILENT || m->s == S_SLEEPING) {
         const char *msg = m->s == S_LOW ? "Bateria crítica" : "Nada ouvido";

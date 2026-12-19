@@ -21,3 +21,7 @@ A seleção da placa é feita em firmware/hal. A implementação de laboratório
 ## Fase 5
 
 No Linux, execute `sh tools/fetch_sdk.sh` e `make ci`. A suíte usa apenas a CPU e dados sintéticos. O SDK está fixado por hash. A etapa budget promove avisos de pilha acima de 256 bytes por função a erro no GCC e mostra as seções. A versão pública de tools/bluetooth/njy.py contém apenas o codec de teste.
+
+## Renderização
+
+`make render` compara as faixas e regiões alteradas com um framebuffer de referência do PC. Use `make render ASSETS=` somente com os dois cabeçalhos privados. A rotação de 90 graus usa LCD_WIDTH=480, LCD_HEIGHT=410 e LCD_SWAP_XY=1. A faixa de quatro linhas exige 3280 bytes, ou 6560 com transposição. A LUT de brilho é provisória.

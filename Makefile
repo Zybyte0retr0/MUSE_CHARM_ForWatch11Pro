@@ -74,3 +74,13 @@ budget:
 	size build/stack/*.o
 ci: test sanitize fuzz core vectors budget
 	sh tests/guard.sh
+
+DRAW = firmware/port/render_opt.c firmware/core/charm.c firmware/branding/cezbyte_splash.c
+.PHONY: render
+render:
+	mkdir -p build
+	$(CC) $(WARN) $(SAN) $(ASSETS) $(DRAW) tests/test_render.c -o build/render
+	build/render
+	$(CC) $(WARN) $(SAN) $(ASSETS) -DLCD_WIDTH=480 -DLCD_HEIGHT=410 -DLCD_SWAP_XY=1 -DLCD_OFFSET_X=3 -DLCD_OFFSET_Y=5 $(DRAW) tests/test_render.c -o build/render-rot
+	build/render-rot
+ci: render

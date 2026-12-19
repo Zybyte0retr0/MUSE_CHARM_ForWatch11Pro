@@ -60,3 +60,26 @@ O log da compilação existente foi reanalisado com `python3 tools/sdk_stack.py 
 | `__fat_fdelete` | 504 | médio | Executar em tarefa de FS dimensionada |
 
 O aviso adicional de nor_rec_fs_vfs_ops vem da lista de retenção sdk_used_list.c guardada por TCFG_NORFLASH_SFC_DEV_ENABLE, TCFG_NORFLASH_DEV_ENABLE ou TCFG_VIRFAT_INSERT_FLASH_ENABLE. O símbolo não aparece no mapa final. Conferir a opção de gravação NOR e a biblioteca correspondente antes de habilitar esse recurso. Não fornecer stub de sucesso. Nenhum dos 91 avisos foi mascarado ou declarado corrigido. Bibliotecas fechadas requerem suporte do fornecedor.
+
+## Fechamento da integração em 19/12/2026
+
+O objeto do núcleo após as proteções e a prévia de alertas tem 7812 bytes de .text, 744389 de .rodata, 0 de .data e 488 de .bss. O maior quadro GCC da compilação privada passou a 224 bytes em charm_render e menu_sample. A porta usa 3280 bytes de pixels em retrato ou 6560 com rotação. O buffer anterior era de 13120 bytes. Nenhum framebuffer completo é usado pela porta.
+
+| Conjunto PI32v2 | .text | .rodata | .data | .bss | .noinit | Estimativa de flash |
+|---|---:|---:|---:|---:|---:|---:|
+| Original com porta e SBC | 15844 | 1218537 | 4 | 13840 | 0 | 1234385 |
+| Revisado com abertura, porta, NJY, DSP, persistência e módulos Meta | 61076 | 878185 | 0 | 4852 | 12 | 939261 |
+
+A estimativa soma seções dos objetos sem descarte. A segunda compilação inclui mg_link_setup e mg_device_session. O adaptador de setup é opcional e a sessão continua sem transporte. O mapa gerado é de um link parcial, com referências de runtime C e __divdi3 a resolver. A compilação com -Wall mantém um aviso de função não usada (sbc_dot5) na libsbc do SDK. Zero avisos do código próprio com as opções estritas do host. A seção .bss não inclui os contextos fornecidos pela placa.
+
+| Contexto medido com sizeof em PI32v2 | Bytes |
+|---|---:|
+| Adaptador de configuração Muse | 40 |
+| Gerenciador de conexão | 40 |
+| Link NJY | 912 |
+| Fila opcional de 26 pacotes | 6664 |
+| Remontagem de quadro | 268 |
+| Chat com prévia limitada | 628 |
+| Filtro PCM | 12 |
+
+Esses contextos somam 8564 bytes. Com .bss e .noinit são 13428 bytes antes das pilhas, armazenamento do SDK, buffers da placa e da HAL. Não extrapolar para a RAM livre do relógio. O rascunho demonstra armazenamento local limitado a 600 bytes, adequado para texto curto ou referência local a áudio. Não guarda uma gravação longa inteira.

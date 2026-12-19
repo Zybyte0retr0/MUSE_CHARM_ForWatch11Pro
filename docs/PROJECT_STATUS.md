@@ -1,4 +1,8 @@
-# Situação de engenharia · 18/12/2026
+# Estado em 19/12/2026
+
+O código original chegou em ZIP privado. O núcleo, a HAL, o laço com setup Muse opcional, o processamento local de alertas e os cenários estão integrados no PC. As pendências do hardware, da captura de chat e do transporte real permanecem. Consulte [testes](TEST_REPORT.md), [continuidade](../HANDOFF.md) e [bloqueios](BRINGUP_PLAYBOOK.md).
+
+## Histórico de 18/12/2026
 
 |Fase|Estado|Evidência e limite|
 |---|---|---|

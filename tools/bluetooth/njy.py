@@ -37,4 +37,3 @@ def check(packet):
 def parse(data):
     ok = len(data) >= 5 and data[0] == 0xBC and len(data) == data[3] + 5 and sum(data[4:-1]) & 0xFF == data[-1]
     return (data[1], data[4:-1]) if ok else None
-

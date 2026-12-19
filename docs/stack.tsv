@@ -1,91 +1,91 @@
 bytes	limite	triagem	funcao	origem_candidata
-3028	256	ALTO	wristOnDetect	cpu/br28/liba/gomore/libgomore.a
-1436	256	ALTO	executeActType	cpu/br28/liba/gomore/libgomore.a
-1424	256	ALTO	getTimeRR	cpu/br28/liba/gomore/libgomore.a
-1284	256	ALTO	getFreqPQI	cpu/br28/liba/gomore/libgomore.a
-1076	256	ALTO	smartbox_browser_task	apps/watch/smartbox/browser/browser.c
-1032	256	ALTO	lv_chart_event	apps/common/ui/lvgl/src/extra/widgets/chart/lv_chart.c
-812	256	MÉDIO	custom_cfg_item_write	apps/common/third_party_profile/common/custom_cfg.c
-812	256	MÉDIO	updateIndex	cpu/br28/liba/gomore/libgomore.a
-800	256	MÉDIO	executeSleepStage	cpu/br28/liba/gomore/libgomore.a
-780	256	MÉDIO	v2xpjfRT5k6771M4M	cpu/br28/liba/gh3018/Algo_Lib/hrv_pi32v2_clang-4.0.1.a
-728	256	MÉDIO	__source_send_media_packet	cpu/br28/liba/btstack.a (?)
-664	256	MÉDIO	HnnConvolutionForwardQuan	NÃO DETERMINADO
-632	256	MÉDIO	redraw_part_effect	cpu/br28/liba/ui_new.a (?)
-608	256	MÉDIO	executeAccDet	cpu/br28/liba/gomore/libgomore.a
-604	256	MÉDIO	sm_run	cpu/br28/liba/btstack.a (?)
-576	256	MÉDIO	III_reorder	cpu/br28/liba/mp3_dec_lib.a
-564	256	MÉDIO	lv_obj_event	apps/common/ui/lvgl/src/core/lv_obj.c
-552	256	MÉDIO	_ZN13Shadow_BFNLMSI9floatReal12floatComplex11fixHalfRealE6filterER6VectorIS2_ES6_S6_P9AllocatorIS0_E	cpu/br28/liba/libAptFilt_pi32v2_OnChip.a
-516	256	MÉDIO	lv_table_event	apps/common/ui/lvgl/src/widgets/lv_table.c
-504	256	BAIXO	__fat_fdelete	cpu/br28/liba/system.a (?)
-496	256	BAIXO	GH30xSpo2AlgoExe	apps/common/device/hr_sensor/gh3018/Algo_Code/call/src/gh30x_demo_algo_call_spo2.c
-484	256	BAIXO	ui_draw_default	cpu/br28/liba/ui_draw_new.a
-480	256	BAIXO	EchoSuppress_Process	cpu/br28/liba/libEchoSuppress_pi32v2_OnChip.a
-464	256	BAIXO	lv_draw_sw_line	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_line.c
-448	256	BAIXO	_ZN18NonlinearProcessorI9floatReal12floatComplexE7ProcessERK11VectorArrayIS1_ES6_S6_RS4_P9AllocatorIS0_E	cpu/br28/liba/libEchoSuppress_pi32v2_OnChip.a
-440	256	BAIXO	NoiseSuppress_Process	cpu/br28/liba/libNoiseSuppress_pi32v2_OnChip.a
-436	256	BAIXO	hmacCompute	cpu/br28/liba/crypto_toolbox_Osize.a
-432	256	BAIXO	imb_task_ring_kick	cpu/br28/liba/ui_new.a (?)
-420	256	BAIXO	lv_btnmatrix_event	apps/common/ui/lvgl/src/widgets/lv_btnmatrix.c
-420	256	BAIXO	lv_draw_imb_img_decoded	cpu/br28/ui_driver/imb_demo.c
-408	256	BAIXO	lv_draw_sw_arc	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_arc.c
-404	256	BAIXO	mad_layer_III_gr	cpu/br28/liba/mp3_dec_lib.a
-400	256	BAIXO	setAuthParametersInternal	cpu/br28/liba/gomore/libgomore.a
-400	256	BAIXO	FreqRR	cpu/br28/liba/gomore/libgomore.a
-396	256	BAIXO	get_last_N_database	cpu/br28/liba/btstack.a (?)
-392	256	BAIXO	mpegaudio_synth_full	cpu/br28/liba/mp3_dec_lib.a
-388	256	BAIXO	lv_bar_event	apps/common/ui/lvgl/src/widgets/lv_bar.c
-388	256	BAIXO	cal_cadence	cpu/br28/liba/gomore/libgomore.a (?)
-380	256	BAIXO	_ZN34SingleChannelNoiseSuppressorInBarkI9floatReal12floatComplexE8SuppressERK11VectorArrayIS1_ERKS3_IS0_ES9_RS4_R9AllocatorIS0_E	cpu/br28/liba/libNoiseSuppress_pi32v2_OnChip.a
-380	256	BAIXO	draw_circular_arc	cpu/br28/liba/ui_draw_new.a
-376	256	BAIXO	restore_remote_device_info_opt	cpu/br28/liba/btstack.a
-376	256	BAIXO	sdp_handle_service_search_attribute_request	cpu/br28/liba/btstack.a (?)
-372	256	BAIXO	GH30xHrAlgoExe	apps/common/device/hr_sensor/gh3018/Algo_Code/call/src/gh30x_demo_algo_call_hr.c
-372	256	BAIXO	ble_hw_decrypt	cpu/br28/liba/btctrler.a (?)
-360	256	BAIXO	sdp_handle_service_search_request	cpu/br28/liba/btstack.a (?)
-356	256	BAIXO	sdp_handle_service_attribute_request	cpu/br28/liba/btstack.a (?)
-352	256	BAIXO	ble_hw_encrpty	cpu/br28/liba/btctrler.a (?)
-344	256	BAIXO	imb_task_kick	cpu/br28/liba/ui_new.a
-344	256	BAIXO	f_Move	cpu/br28/liba/system.a
-344	256	BAIXO	uTHUW4euFZK0i	cpu/br28/liba/gh3018/Algo_Lib/hba_pi32v2_clang-4.0.1.a
-336	256	BAIXO	draw_line_skew	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_line.c
-332	256	BAIXO	lv_draw_label	apps/common/ui/lvgl/src/draw/lv_draw_label.c
-332	256	BAIXO	executeActCount	cpu/br28/liba/gomore/libgomore.a
-328	256	BAIXO	att_handle_request	cpu/br28/liba/btstack.a
-324	256	BAIXO	sca_effect	cpu/br28/liba/ui_new.a (?)
-320	256	BAIXO	imb_task_chunk_kick	cpu/br28/liba/ui_new.a
-320	256	BAIXO	btrx_dctrim	cpu/br28/liba/btctrler.a (?)
-320	256	BAIXO	sha256Compute	cpu/br28/liba/crypto_toolbox_Osize.a
-320	256	BAIXO	_ZN20IMCRA_NoiseEstimatorI9floatRealE8EstimateERK6VectorIS0_ERS3_R9AllocatorIS0_E	cpu/br28/liba/libNoiseSuppress_pi32v2_OnChip.a
-312	256	BAIXO	goodix_spo2_calc	cpu/br28/liba/gh3018/Algo_Lib/spo2_pi32v2_clang-4.0.1.a
-312	256	BAIXO	lvgl_task	cpu/br28/ui_driver/lvgl/lvgl_main.c
-304	256	BAIXO	lv_textarea_event	apps/common/ui/lvgl/src/widgets/lv_textarea.c
-300	256	BAIXO	Decod_ld8k	cpu/br28/liba/wtg_dec_lib.a
-296	256	BAIXO	Zed17eT4CaF2eXAH5ZE	cpu/br28/liba/gh3018/Algo_Lib/hrv_pi32v2_clang-4.0.1.a
-296	256	BAIXO	sbc_pack_frame_internal	cpu/br28/liba/media.a
-292	256	BAIXO	_clZ4C00V7lV5q9sfo4	NÃO DETERMINADO
-292	256	BAIXO	__ui_core_element_hide	cpu/br28/liba/ui_new.a
-292	256	BAIXO	__ui_core_element_show	cpu/br28/liba/ui_new.a
-284	256	BAIXO	__os_taskq_del	cpu/br28/liba/system.a (?)
-284	256	BAIXO	chsc6x_find_ver	apps/common/device/touch_panel/chsc6x/chsc6x_comp.c
-284	256	BAIXO	ui_core_element_hide	cpu/br28/liba/ui_new.a
-284	256	BAIXO	ui_core_element_show	cpu/br28/liba/ui_new.a
-280	256	BAIXO	lv_checkbox_event	apps/common/ui/lvgl/src/widgets/lv_checkbox.c
-280	256	BAIXO	chsc6x_tp_dect	apps/common/device/touch_panel/chsc6x/chsc6x_comp.c
-280	256	BAIXO	sdp_send_service_search_attribute_request	cpu/br28/liba/btstack.a (?)
-280	256	BAIXO	hci_send_event_cmd_complete	cpu/br28/liba/btctrler.a
-276	256	BAIXO	draw_y_ticks	apps/common/ui/lvgl/src/extra/widgets/chart/lv_chart.c
-276	256	BAIXO	hci_send_event	cpu/br28/liba/btctrler.a
-276	256	BAIXO	draw_bg.18039	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_rect.c
-272	256	BAIXO	draw_x_ticks	apps/common/ui/lvgl/src/extra/widgets/chart/lv_chart.c
-272	256	BAIXO	ui_core_show_rect	cpu/br28/liba/ui_new.a (?)
-272	256	BAIXO	ui_grid_slide_with_callback	cpu/br28/liba/ui_new.a
-272	256	BAIXO	draw_full_border.18041	cpu/br28/liba/ui_draw_new.a (?)
-268	256	BAIXO	refr_area_part	apps/common/ui/lvgl/src/core/lv_refr.c
-268	256	BAIXO	ui_core_highlight_element	cpu/br28/liba/ui_new.a
-264	256	BAIXO	cfg_file_parse	apps/watch/common/user_cfg.c
-264	256	BAIXO	aes_cmac	cpu/br28/liba/crypto_toolbox_Osize.a
-260	256	BAIXO	draw_shadow	apps/common/ui/lvgl/src/draw/sdl/lv_draw_sdl_rect.c, apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_rect.c
-260	256	BAIXO	lv_slider_event	apps/common/ui/lvgl/src/widgets/lv_slider.c
-260	256	BAIXO	EccPoint_mult	cpu/br28/liba/crypto_toolbox_Osize.a (?)
+3028	256	CRÍTICO	wristOnDetect	cpu/br28/liba/gomore/libgomore.a
+1436	256	CRÍTICO	executeActType	cpu/br28/liba/gomore/libgomore.a
+1424	256	CRÍTICO	getTimeRR	cpu/br28/liba/gomore/libgomore.a
+1284	256	CRÍTICO	getFreqPQI	cpu/br28/liba/gomore/libgomore.a
+1076	256	CRÍTICO	smartbox_browser_task	apps/watch/smartbox/browser/browser.c
+1032	256	CRÍTICO	lv_chart_event	apps/common/ui/lvgl/src/extra/widgets/chart/lv_chart.c
+812	256	ALTO	custom_cfg_item_write	apps/common/third_party_profile/common/custom_cfg.c
+812	256	ALTO	updateIndex	cpu/br28/liba/gomore/libgomore.a
+800	256	ALTO	executeSleepStage	cpu/br28/liba/gomore/libgomore.a
+780	256	ALTO	v2xpjfRT5k6771M4M	cpu/br28/liba/gh3018/Algo_Lib/hrv_pi32v2_clang-4.0.1.a
+728	256	ALTO	__source_send_media_packet	cpu/br28/liba/btstack.a (?)
+664	256	ALTO	HnnConvolutionForwardQuan	NÃO DETERMINADO
+632	256	ALTO	redraw_part_effect	cpu/br28/liba/ui_new.a (?)
+608	256	ALTO	executeAccDet	cpu/br28/liba/gomore/libgomore.a
+604	256	ALTO	sm_run	cpu/br28/liba/btstack.a (?)
+576	256	ALTO	III_reorder	cpu/br28/liba/mp3_dec_lib.a
+564	256	ALTO	lv_obj_event	apps/common/ui/lvgl/src/core/lv_obj.c
+552	256	ALTO	_ZN13Shadow_BFNLMSI9floatReal12floatComplex11fixHalfRealE6filterER6VectorIS2_ES6_S6_P9AllocatorIS0_E	cpu/br28/liba/libAptFilt_pi32v2_OnChip.a
+516	256	ALTO	lv_table_event	apps/common/ui/lvgl/src/widgets/lv_table.c
+504	256	MÉDIO	__fat_fdelete	cpu/br28/liba/system.a (?)
+496	256	MÉDIO	GH30xSpo2AlgoExe	apps/common/device/hr_sensor/gh3018/Algo_Code/call/src/gh30x_demo_algo_call_spo2.c
+484	256	MÉDIO	ui_draw_default	cpu/br28/liba/ui_draw_new.a
+480	256	MÉDIO	EchoSuppress_Process	cpu/br28/liba/libEchoSuppress_pi32v2_OnChip.a
+464	256	MÉDIO	lv_draw_sw_line	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_line.c
+448	256	MÉDIO	_ZN18NonlinearProcessorI9floatReal12floatComplexE7ProcessERK11VectorArrayIS1_ES6_S6_RS4_P9AllocatorIS0_E	cpu/br28/liba/libEchoSuppress_pi32v2_OnChip.a
+440	256	MÉDIO	NoiseSuppress_Process	cpu/br28/liba/libNoiseSuppress_pi32v2_OnChip.a
+436	256	MÉDIO	hmacCompute	cpu/br28/liba/crypto_toolbox_Osize.a
+432	256	MÉDIO	imb_task_ring_kick	cpu/br28/liba/ui_new.a (?)
+420	256	MÉDIO	lv_btnmatrix_event	apps/common/ui/lvgl/src/widgets/lv_btnmatrix.c
+420	256	MÉDIO	lv_draw_imb_img_decoded	cpu/br28/ui_driver/imb_demo.c
+408	256	MÉDIO	lv_draw_sw_arc	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_arc.c
+404	256	MÉDIO	mad_layer_III_gr	cpu/br28/liba/mp3_dec_lib.a
+400	256	MÉDIO	setAuthParametersInternal	cpu/br28/liba/gomore/libgomore.a
+400	256	MÉDIO	FreqRR	cpu/br28/liba/gomore/libgomore.a
+396	256	MÉDIO	get_last_N_database	cpu/br28/liba/btstack.a (?)
+392	256	MÉDIO	mpegaudio_synth_full	cpu/br28/liba/mp3_dec_lib.a
+388	256	MÉDIO	lv_bar_event	apps/common/ui/lvgl/src/widgets/lv_bar.c
+388	256	MÉDIO	cal_cadence	cpu/br28/liba/gomore/libgomore.a (?)
+380	256	MÉDIO	_ZN34SingleChannelNoiseSuppressorInBarkI9floatReal12floatComplexE8SuppressERK11VectorArrayIS1_ERKS3_IS0_ES9_RS4_R9AllocatorIS0_E	cpu/br28/liba/libNoiseSuppress_pi32v2_OnChip.a
+380	256	MÉDIO	draw_circular_arc	cpu/br28/liba/ui_draw_new.a
+376	256	MÉDIO	restore_remote_device_info_opt	cpu/br28/liba/btstack.a
+376	256	MÉDIO	sdp_handle_service_search_attribute_request	cpu/br28/liba/btstack.a (?)
+372	256	MÉDIO	GH30xHrAlgoExe	apps/common/device/hr_sensor/gh3018/Algo_Code/call/src/gh30x_demo_algo_call_hr.c
+372	256	MÉDIO	ble_hw_decrypt	cpu/br28/liba/btctrler.a (?)
+360	256	MÉDIO	sdp_handle_service_search_request	cpu/br28/liba/btstack.a (?)
+356	256	MÉDIO	sdp_handle_service_attribute_request	cpu/br28/liba/btstack.a (?)
+352	256	MÉDIO	ble_hw_encrpty	cpu/br28/liba/btctrler.a (?)
+344	256	MÉDIO	imb_task_kick	cpu/br28/liba/ui_new.a
+344	256	MÉDIO	f_Move	cpu/br28/liba/system.a
+344	256	MÉDIO	uTHUW4euFZK0i	cpu/br28/liba/gh3018/Algo_Lib/hba_pi32v2_clang-4.0.1.a
+336	256	MÉDIO	draw_line_skew	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_line.c
+332	256	MÉDIO	lv_draw_label	apps/common/ui/lvgl/src/draw/lv_draw_label.c
+332	256	MÉDIO	executeActCount	cpu/br28/liba/gomore/libgomore.a
+328	256	MÉDIO	att_handle_request	cpu/br28/liba/btstack.a
+324	256	MÉDIO	sca_effect	cpu/br28/liba/ui_new.a (?)
+320	256	MÉDIO	imb_task_chunk_kick	cpu/br28/liba/ui_new.a
+320	256	MÉDIO	btrx_dctrim	cpu/br28/liba/btctrler.a (?)
+320	256	MÉDIO	sha256Compute	cpu/br28/liba/crypto_toolbox_Osize.a
+320	256	MÉDIO	_ZN20IMCRA_NoiseEstimatorI9floatRealE8EstimateERK6VectorIS0_ERS3_R9AllocatorIS0_E	cpu/br28/liba/libNoiseSuppress_pi32v2_OnChip.a
+312	256	MÉDIO	goodix_spo2_calc	cpu/br28/liba/gh3018/Algo_Lib/spo2_pi32v2_clang-4.0.1.a
+312	256	MÉDIO	lvgl_task	cpu/br28/ui_driver/lvgl/lvgl_main.c
+304	256	MÉDIO	lv_textarea_event	apps/common/ui/lvgl/src/widgets/lv_textarea.c
+300	256	MÉDIO	Decod_ld8k	cpu/br28/liba/wtg_dec_lib.a
+296	256	MÉDIO	Zed17eT4CaF2eXAH5ZE	cpu/br28/liba/gh3018/Algo_Lib/hrv_pi32v2_clang-4.0.1.a
+296	256	MÉDIO	sbc_pack_frame_internal	cpu/br28/liba/media.a
+292	256	MÉDIO	_clZ4C00V7lV5q9sfo4	NÃO DETERMINADO
+292	256	MÉDIO	__ui_core_element_hide	cpu/br28/liba/ui_new.a
+292	256	MÉDIO	__ui_core_element_show	cpu/br28/liba/ui_new.a
+284	256	MÉDIO	__os_taskq_del	cpu/br28/liba/system.a (?)
+284	256	MÉDIO	chsc6x_find_ver	apps/common/device/touch_panel/chsc6x/chsc6x_comp.c
+284	256	MÉDIO	ui_core_element_hide	cpu/br28/liba/ui_new.a
+284	256	MÉDIO	ui_core_element_show	cpu/br28/liba/ui_new.a
+280	256	MÉDIO	lv_checkbox_event	apps/common/ui/lvgl/src/widgets/lv_checkbox.c
+280	256	MÉDIO	chsc6x_tp_dect	apps/common/device/touch_panel/chsc6x/chsc6x_comp.c
+280	256	MÉDIO	sdp_send_service_search_attribute_request	cpu/br28/liba/btstack.a (?)
+280	256	MÉDIO	hci_send_event_cmd_complete	cpu/br28/liba/btctrler.a
+276	256	MÉDIO	draw_y_ticks	apps/common/ui/lvgl/src/extra/widgets/chart/lv_chart.c
+276	256	MÉDIO	hci_send_event	cpu/br28/liba/btctrler.a
+276	256	MÉDIO	draw_bg.18039	apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_rect.c
+272	256	MÉDIO	draw_x_ticks	apps/common/ui/lvgl/src/extra/widgets/chart/lv_chart.c
+272	256	MÉDIO	ui_core_show_rect	cpu/br28/liba/ui_new.a (?)
+272	256	MÉDIO	ui_grid_slide_with_callback	cpu/br28/liba/ui_new.a
+272	256	MÉDIO	draw_full_border.18041	cpu/br28/liba/ui_draw_new.a (?)
+268	256	MÉDIO	refr_area_part	apps/common/ui/lvgl/src/core/lv_refr.c
+268	256	MÉDIO	ui_core_highlight_element	cpu/br28/liba/ui_new.a
+264	256	MÉDIO	cfg_file_parse	apps/watch/common/user_cfg.c
+264	256	MÉDIO	aes_cmac	cpu/br28/liba/crypto_toolbox_Osize.a
+260	256	MÉDIO	draw_shadow	apps/common/ui/lvgl/src/draw/sdl/lv_draw_sdl_rect.c, apps/common/ui/lvgl/src/draw/sw/lv_draw_sw_rect.c
+260	256	MÉDIO	lv_slider_event	apps/common/ui/lvgl/src/widgets/lv_slider.c
+260	256	MÉDIO	EccPoint_mult	cpu/br28/liba/crypto_toolbox_Osize.a (?)

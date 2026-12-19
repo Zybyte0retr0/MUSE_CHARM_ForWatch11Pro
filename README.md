@@ -4,7 +4,7 @@
 
 O **CEZBYTE CHARM** é um projeto para integrar o Muse ao Watch 11 Pro com o firmware CezWare. O iPhone 16e fará a ponte com a internet. O plano inclui conectar o WhatsApp por QR Code e enviar mensagens em português por áudio ou voz transcrita.
 
-**Versão experimental para simulação.** O módulo NJY, o adaptador do SDK da Meta e a abertura LVGL foram testados separadamente. A integração com o relógio físico e o WhatsApp real segue pendente.
+**Versão experimental para simulação.** O núcleo original em C, a abertura privada, o adaptador do SDK da Meta e a entrada de notificações NJY foram exercitados no laço de uma placa simulada. A integração com o relógio físico e o WhatsApp real segue pendente.
 
 - [Bancada visual](simulator/index.html) — salve o HTML e abra localmente. Simula coroa, voz, rascunhos, confirmação manual e configurações. Não envia mensagens.
 - [Protocolo NJY](docs/protocolo-njy.md) · [Módulo C](njy_proto/README.md) · [Captura com privacidade](docs/ROTEIRO-CAPTURA-BLE.md)
@@ -15,9 +15,17 @@ O **CEZBYTE CHARM** é um projeto para integrar o Muse ao Watch 11 Pro com o fir
 Para testar localmente, use GCC, Make e Python 3.11 ou superior. Para o navegador, instale Playwright para Python e Chromium em /usr/bin/chromium.
 
 ```sh
-make test sanitize static
-make browser
+sh tools/fetch_sdk.sh
+make ci
+# Verificações extras com GCC, Chromium e Playwright
+make static browser
 ```
+
+## Firmware e validação
+
+[CI no GitHub](https://github.com/Zybyte0retr0/MUSE_CHARM_ForWatch11Pro/actions/workflows/ci.yml) · [Memória e pilha](docs/STACK_AND_MEMORY_BUDGET.md) · [Ensaios](docs/TEST_REPORT.md) · [Primeiro teste seguro](docs/BRINGUP_PLAYBOOK.md)
+
+A CI usa Linux, GCC, Python e Node. A arte oficial e a assinatura visual ficam com a CEZBYTE. A compilação pública usa pixels sintéticos. No ambiente privado, execute `make ci ASSETS=` com os cabeçalhos locais. O alvo físico permanece bloqueado por configuração.
 
 ## Diagnóstico Bluetooth
 
@@ -43,7 +51,7 @@ Para reproduzir a compilação de referência em Linux x86-64 com acesso de escr
 bash tools/preparar-jl701n.sh
 ```
 
-O script baixa o SDK Umeox e a distribuição PI32v2 de terceiros, verifica os hashes e gera um ELF da demo. Os fontes do CezWare e do pareamento Muse e o firmware original NJ-LFH-2.0.5 ainda não estão neste repositório.
+O script baixa o SDK Umeox e a distribuição PI32v2 de terceiros, verifica os hashes e gera um ELF da demo. O CezWare está em `firmware/`. O SDK Muse é externo. O firmware original NJ-LFH-2.0.5 continua indisponível.
 
 **Não instale a demo no relógio.** Pinagem, tela, toque, memória e recuperação da placa ainda dependem de confirmação. Preserve uma cópia verificável do original antes de qualquer gravação.
 

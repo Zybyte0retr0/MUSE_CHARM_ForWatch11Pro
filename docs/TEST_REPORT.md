@@ -1,4 +1,20 @@
-# Testes em 18/12/2026
+# Testes de integração em 19/12/2026
+
+CezWare em Linux x86-64. `make ci` passa no [GitHub Actions](https://github.com/Zybyte0retr0/MUSE_CHARM_ForWatch11Pro/actions/runs/50488415257) com dados sintéticos. A mesma suíte com `ASSETS=` passou no ambiente privado com sprites e assinatura. Sem acesso ao relógio, iPhone, cadastro, microfone ou chat real.
+
+| Ensaio | Resultado observado |
+|---|---|
+| Python, Node e C | 31 testes Python, 7 Node, 162 passos de estados compartilhados. Invariantes de confirmação em 4048 combinações de estado, evento, tempo, toque e conexão. |
+| ASan e UBSan | 20000 fluxos determinísticos NJY, 1024 pacotes Opus sintéticos e demais testes sem diagnóstico nos caminhos executados. |
+| Painel | A comparação com a tela integral passou em retrato e a 90° com offsets. 196800 pixels completos, 163072 no avatar, 17425 para bateria e 49200 para ENVIAR. Um quadro sem alterações envia zero pixels. |
+| Áudio | 100000 blocos de PCM mono a 16 kHz, 160 amostras. GCC -O2 no host mediu 0,828 µs de CPU por bloco em uma execução. Fila sem perda nas pausas simuladas de 200, 300, 400 e 500 ms com um pacote a cada 20 ms. Estouro, falta e transporte ocupado também exercitados. |
+| Cenários | 100%, 15%, 5% e recuperação em 10%. Queda em voz, UTF-16 e envio. Dez alertas com acentos e emoji. 49 pontos de corte na troca de setor e rejeição de CRC inválido. |
+| Testes adicionais | GCC -fanalyzer para NJY, chat e apresentação. Testes do leitor RCSP e do navegador. Abertura, reinício e cancelamento no simulador privado. |
+| Build | Objetos PI32v2 e mapa parcial. `sh scripts/check_release_readiness.sh` recusou a placa não confirmada e os pinos pendentes, mesmo com hashes privados corretos. |
+
+Não foram medidos consumo, FPS, RAM livre, estabilidade do rádio ou resistência física da flash. O filtro usa energia e não distingue fala de todo ruído. Os estados BLE modelam o acessório e não comprovam o comportamento do CoreBluetooth. Ver [orçamento](STACK_AND_MEMORY_BUDGET.md).
+
+## Histórico de 18/12/2026
 
 Execução em Linux x86-64 no checkout do projeto, sem dispositivo, conta pessoal ou backend de chat. As quantidades dos grupos abaixo não são somadas como se fossem casos independentes.
 

@@ -19,7 +19,7 @@ for f in firmware/core/*.c firmware/branding/*.c firmware/muse/*.c firmware/port
          "$X"/mg_device_session/src/*.c \
          "$X"/libsbc/src/sbc.c "$X"/libsbc/src/bits.c; do
     case "$f" in
-        third-party/*) warn="" ;;
+        third-party/*) warn="-Wall" ;;
         *) warn="-Wall -Wextra -Werror" ;;
     esac
     "$B/clang" -target pi32v2 -mcpu=r3 -std=gnu11 -Os $warn -ffunction-sections -fdata-sections \

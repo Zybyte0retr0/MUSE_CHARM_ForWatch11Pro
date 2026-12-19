@@ -1,5 +1,9 @@
 # Muse e apresentação
 
+Atualização de 19/12/2026. O laço em firmware/port/app.c recebe o contexto de setup por injeção e consulta o SDK na placa simulada. O teste nega prompts e não usa credenciais. Nenhum vínculo de conta, sessão de dispositivo ou áudio real foi estabelecido. A UI do núcleo usa Noto Sans OFL.
+
+## Registro da bancada anterior
+
 SDK público [facebookincubator/muse-gadget-sdk](https://github.com/facebookincubator/muse-gadget-sdk/tree/702544c3573958886e1d4c8d0c5cbee5ce1d4f0b) verificado na revisão 702544c3573958886e1d4c8d0c5cbee5ce1d4f0b. Licença do repositório Apache-2.0, micro-ecc BSD-2-Clause. SDK mantido externamente. O README descreve ESP32, Linux e Zephyr, exige token de SDK para vincular e menciona permissão para dispositivos comunitários. Não há suporte específico demonstrado ao JL701N ou à ponte iOS deste produto. O perfil Zephyr documenta áudio BLE experimental SBC e LC3. Não misture esse áudio com Opus NJY.
 
 Para reproduzir use uma cópia da revisão acima, com Python, cryptography e compilador C. Na raiz do SDK rode `bash xplat/mg_link_setup/tests/run.sh`. Na raiz do CHARM rode `bash tools/test_muse.sh /caminho/do/muse-gadget-sdk`. O segundo script testa o adaptador no host e, se a toolchain estiver disponível, liga os objetos para PI32v2 sem formar uma imagem inicializável.
